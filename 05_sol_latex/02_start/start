@@ -1,0 +1,149 @@
+
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[normalem]{ulem}
+
+
+\begin{document}
+
+\section*{Start}
+
+Trzy wzory fizyczne w tekście:
+
+\[
+V(r) = -\frac{GMm}{r}
+\]
+
+\[
+E = h\nu = \frac{hc}{\lambda}
+\]
+
+\[
+\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}
+\]
+
+Trzy wzory matematyczne w tekście:
+
+\[
+(a+b)^n=\sum_{k=0}^{n}\binom{n}{k}a^{\,n-k}b^{\,k}
+\]
+
+\[
+S_n=a\frac{1-r^n}{1-r} \qquad (r\neq1)
+\]
+
+\[
+e^x=\sum_{m=0}^{\infty}\frac{x^m}{m!}
+\]
+
+Następne trzy wzory matematyczne w tekście:
+
+\[
+a^2+b^2=c^2
+\]
+
+\[
+x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}
+\]
+
+\[
+A=\pi r^2
+\]
+
+\href{http://colab.research.google.com}{GitHub}
+
+\bigskip
+
+Wykres zależności y od x
+
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{wykres (6).png}
+    \caption{}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{itemize}
+
+\item Pole koła:
+\[
+P=\pi r^2
+\]
+
+\item Twierdzenie Pitagorasa:
+\[
+a^2+b^2=c^2
+\]
+
+\end{itemize}
+
+\section*{Przykładowy --- Markdown}
+
+\subsection*{Krótka sekcja}
+
+To jest krótki tekst w pierwszej podsekcji.
+Zawiera \textbf{pogrubiony} fragment oraz
+\textit{pochylony} fragment, żeby spełnić wymagania formatu.
+
+\subsection*{Druga sekcja}
+
+Tutaj znajduje się kolejny krótki tekst w drugiej podsekcji.
+Można też pokazać \sout{przekreślony} fragment tekstu.
+
+\begin{itemize}
+\item Punkt listy 1
+\item Punkt listy 2
+\item Punkt listy 3
+\end{itemize}
+
+\begin{itemize}
+\item Krok pierwszy: przygotuj dane
+\item Krok drugi: wykonaj obliczenia
+\item Krok trzeci: zapisz wynik
+\end{itemize}
+
+\begin{itemize}
+\item utworzono notebook
+\item wykonano obliczenia
+\item sprawdzono wynik
+\end{itemize}
+
+Tabela przykładowa:
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Narzędzie & Typ pliku & Zastosowanie \\
+\hline
+Markdown & .md & dokumentacja \\
+Colab & .ipynb & obliczenia \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+
+Link do Google Colab:
+
+\href{http://colab.research.google.com}{Google Colab}
+
+\vspace{0.5cm}
+
+Krótki fragment kodu Python:
+
+\begin{verbatim}
+def pole_kola(r):
+    import math
+    return math.pi * r**2
+
+print(pole_kola(3))
+\end{verbatim}
+
+\end{document}
