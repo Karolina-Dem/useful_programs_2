@@ -1,0 +1,360 @@
+
+\documentclass[10pt,a4paper]{article}
+
+% =========================================
+% PAKIETY
+% =========================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{fontawesome5}
+\usepackage{paracol}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{parskip}
+
+% =========================================
+% USTAWIENIA STRONY
+% =========================================
+\geometry{
+    top=1.3cm,
+    bottom=1.3cm,
+    left=1.4cm,
+    right=1.4cm
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+% =========================================
+% KOLORY
+% =========================================
+\definecolor{darkblue}{HTML}{20334D}
+\definecolor{accent}{HTML}{B99560}
+\definecolor{sidebar}{HTML}{F1F3F5}
+\definecolor{textgray}{HTML}{555D68}
+\definecolor{linegray}{HTML}{D9DEE4}
+
+% =========================================
+% LINKI
+% =========================================
+\hypersetup{
+    colorlinks=true,
+    urlcolor=darkblue
+}
+
+% =========================================
+% NAGLOWKI SEKCJI
+% =========================================
+\titleformat{\section}
+{\large\bfseries\color{darkblue}}
+{}{0em}{}
+[\vspace{2pt}\color{accent}\titlerule]
+
+\titlespacing*{\section}
+{0pt}{9pt}{5pt}
+
+% =========================================
+% LISTY
+% =========================================
+\setlist[itemize]{
+    leftmargin=1.2em,
+    itemsep=2pt,
+    topsep=3pt,
+    label={\textcolor{accent}{\small\textbullet}}
+}
+
+% =========================================
+% WLASNE KOMENDY
+% =========================================
+
+\newcommand{\sideheading}[1]{
+    \vspace{10pt}
+    {\large\bfseries\color{darkblue}#1}
+    \vspace{3pt}
+
+    {\color{accent}\hrule height 1pt}
+    \vspace{5pt}
+}
+
+\newcommand{\entry}[3]{
+    \textbf{\color{darkblue}#1}
+    \hfill
+    {\small\color{accent}\textbf{#2}}
+
+    {\small\textit{\color{textgray}#3}}
+}
+
+\newcommand{\skill}[2]{
+    \textbf{\color{darkblue}#1}
+
+    \vspace{2pt}
+
+    \begin{tikzpicture}
+        \fill[linegray]
+        (0,0) rectangle (4.1,0.12);
+
+        \fill[accent]
+        (0,0) rectangle (#2*4.1/100,0.12);
+    \end{tikzpicture}
+
+    \vspace{3pt}
+}
+
+% =========================================
+% DOKUMENT
+% =========================================
+
+\begin{document}
+
+% =========================================
+% NAGLOWEK
+% =========================================
+
+\begin{minipage}[c]{0.72\textwidth}
+
+    {\fontsize{29}{32}\selectfont
+    \bfseries\color{darkblue}
+    HERMIONA GRANGER}
+
+    \vspace{5pt}
+
+    {\large\color{accent}
+    Młodsza specjalistka ds. badań i analiz}
+
+    \vspace{8pt}
+
+    {\small\color{textgray}
+    {\small\color{textgray} \faMapMarker\quad Londyn, Wielka Brytania \quad \faEnvelope\quad hermiona.granger@example.com }
+    \quad
+    \faEnvelope\quad hermiona.granger@example.com}
+
+    \vspace{3pt}
+
+    {\small\color{textgray}
+    \faPhone\quad +44 000 000 000}
+
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.23\textwidth}
+
+    \begin{flushright}
+
+    \IfFileExists{zdjecie.jpg}{
+        \begin{tikzpicture}
+            \clip
+            (0,0) rectangle (2.7,3.1);
+
+            \node[anchor=south west,inner sep=0]
+            at (0,0)
+            {\includegraphics[
+                width=2.7cm,
+                height=3.1cm
+            ]{zdjecie.jpg}};
+
+            \draw[accent,line width=1.5pt]
+            (0,0) rectangle (2.7,3.1);
+        \end{tikzpicture}
+    }{
+        \begin{tikzpicture}
+            \fill[sidebar]
+            (0,0) rectangle (2.7,3.1);
+
+            \node[
+                text=darkblue,
+                font=\Huge
+            ] at (1.35,1.55)
+            {\faUser};
+
+            \draw[accent,line width=1.5pt]
+            (0,0) rectangle (2.7,3.1);
+        \end{tikzpicture}
+    }
+
+    \end{flushright}
+
+\end{minipage}
+
+\vspace{8pt}
+
+{\color{accent}\hrule height 1.5pt}
+
+\vspace{12pt}
+
+% =========================================
+% KOLUMNY
+% =========================================
+
+\columnratio{0.32,0.68}
+
+\setlength{\columnsep}{0.8cm}
+
+\begin{paracol}{2}
+
+% =========================================
+% LEWA KOLUMNA
+% =========================================
+
+\begin{leftcolumn}
+
+% PROFIL
+\sideheading{\faUser\quad O mnie}
+
+{\small\color{textgray}
+Ambitna i dokładna absolwentka Hogwartu.
+Interesuję się analizą, badaniami naukowymi
+oraz rozwojem nowych technologii.
+
+Cenię współpracę, dobrą organizację
+i ciągły rozwój zawodowy.}
+
+% UMIEJETNOSCI
+\sideheading{\faStar\quad Umiejętności}
+
+{\small
+\skill{Analiza danych}{90}
+\skill{Przygotowywanie raportów}{85}
+\skill{Organizacja pracy}{95}
+\skill{Rozwiązywanie problemów}{90}
+\skill{Praca zespołowa}{90}
+}
+
+% JEZYKI
+\sideheading{\faGlobe\quad Języki}
+
+{\small
+\textbf{Angielski}
+
+\textcolor{accent}{
+\faCircle\ \faCircle\ \faCircle\
+\faCircle\ \faCircle
+}
+
+\vspace{5pt}
+
+\textbf{Francuski}
+
+\textcolor{accent}{
+\faCircle\ \faCircle\ \faCircle\
+\faCircle\ \faCircle
+}
+}
+
+% ZAINTERESOWANIA
+\sideheading{\faHeart\quad Zainteresowania}
+
+{\small\color{textgray}
+Literatura, historia, nauka,
+badania naukowe, rozwój
+technologii i edukacja.}
+
+\end{leftcolumn}
+
+% =========================================
+% PRAWA KOLUMNA
+% =========================================
+
+\begin{rightcolumn}
+
+% PROFIL ZAWODOWY
+\section*{Profil zawodowy}
+
+Ambitna i zaangażowana absolwentka Hogwartu,
+posiadająca rozwinięte umiejętności analityczne
+oraz doświadczenie w pracy zespołowej.
+Szybko przyswajam nową wiedzę i skutecznie
+rozwiązuję złożone problemy.
+
+Poszukuję stanowiska młodszej specjalistki
+ds. badań i analiz, na którym będę mogła
+rozwijać swoje kompetencje oraz zdobywać
+doświadczenie w realizacji projektów badawczych.
+
+% DOSWIADCZENIE
+\section*{\faBriefcase\quad Doświadczenie zawodowe}
+
+\entry
+{Asystentka projektów badawczych}
+{1996--1998}
+{Zakon Feniksa}
+
+\begin{itemize}
+    \item Współpraca przy realizacji projektów
+    badawczych i analizie danych.
+
+    \item Przygotowywanie dokumentacji
+    oraz opracowywanie wyników badań.
+
+    \item Rozwiązywanie problemów
+    i koordynowanie powierzonych zadań.
+\end{itemize}
+
+\vspace{4pt}
+
+\entry
+{Praktykantka}
+{1994--1996}
+{Hogwart -- Szkoła Magii i Czarodziejstwa}
+
+\begin{itemize}
+    \item Przygotowywanie materiałów
+    i opracowań tematycznych.
+
+    \item Współpraca przy projektach edukacyjnych.
+
+    \item Rozwijanie umiejętności analitycznych
+    i organizacyjnych.
+\end{itemize}
+
+% EDUKACJA
+\section*{\faGraduationCap\quad Wykształcenie}
+
+\entry
+{Hogwart -- Szkoła Magii i Czarodziejstwa}
+{1991--1998}
+{Kierunek: Nauki magiczne}
+
+\begin{itemize}
+    \item Bardzo dobre wyniki w nauce.
+    \item Udział w projektach edukacyjnych.
+    \item Rozwinięte umiejętności badawcze.
+\end{itemize}
+
+% DODATKOWE
+\section*{\faCertificate\quad Dodatkowe informacje}
+
+\begin{itemize}
+    \item Dobra organizacja pracy własnej.
+    \item Umiejętność pracy pod presją czasu.
+    \item Gotowość do podejmowania nowych wyzwań.
+\end{itemize}
+
+\end{rightcolumn}
+
+\end{paracol}
+
+\vfill
+
+% =========================================
+% STOPKA
+% =========================================
+
+\vspace{5pt}
+
+{\color{linegray}\hrule}
+
+\vspace{5pt}
+
+\begin{center}
+{\footnotesize\color{textgray}
+CV fikcyjnej postaci}
+\end{center}
+
+\end{document}
