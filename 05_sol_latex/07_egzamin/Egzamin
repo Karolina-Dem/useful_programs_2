@@ -1,0 +1,3689 @@
+\documentclass[12pt,a4paper]{article}
+
+% Kodowanie i język
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage[polish]{babel}
+
+% Matematyka
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{physics}
+
+% Formatowanie
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+
+\geometry{
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\onehalfspacing
+
+\setlength{\parindent}{1.2cm}
+\setlength{\parskip}{0.3em}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Fizyka ogólna}
+\fancyhead[R]{Egzamin dyplomowy}
+\fancyfoot[C]{\thepage}
+
+\title{
+    \textbf{FIZYKA OGÓLNA}\\
+    \large Opracowanie zagadnień na egzamin dyplomowy\\
+    \large Studia I stopnia
+}
+\author{}
+\date{}
+
+
+
+
+
+
+% ===== KOLOROWY SKRYPT =====
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{siunitx}
+
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% Kolory skryptu
+\definecolor{navy}{HTML}{174A73}
+\definecolor{bluebox}{HTML}{EAF3FB}
+\definecolor{greenbox}{HTML}{EAF6EE}
+\definecolor{greenborder}{HTML}{39865A}
+\definecolor{orangebox}{HTML}{FFF3E2}
+\definecolor{orangeborder}{HTML}{D58B32}
+\definecolor{purplebox}{HTML}{F1ECFA}
+\definecolor{purpleborder}{HTML}{8064A2}
+
+% Ramka z najważniejszym wzorem
+\newtcolorbox{wzor}{
+ colback=bluebox,
+ colframe=navy,
+ title=NAJWAŻNIEJSZY WZÓR,
+ fonttitle=\bfseries,
+ arc=2mm,
+ boxrule=0.8pt,
+ breakable
+}
+
+% Ramka z definicją
+\newtcolorbox{definicja}{
+ colback=greenbox,
+ colframe=greenborder,
+ title=ZAPAMIĘTAJ,
+ fonttitle=\bfseries,
+ arc=2mm,
+ boxrule=0.8pt,
+ breakable
+}
+
+% Ramka z uwagami egzaminacyjnymi
+\newtcolorbox{egzamin}{
+ colback=orangebox,
+ colframe=orangeborder,
+ title=WAŻNE NA EGZAMINIE,
+ fonttitle=\bfseries,
+ arc=2mm,
+ boxrule=0.8pt,
+ breakable
+}
+
+% Ramka z ciekawostkami
+\newtcolorbox{ciekawostka}{
+ colback=purplebox,
+ colframe=purpleborder,
+ title=CIEKAWOSTKA FIZYCZNA,
+ fonttitle=\bfseries,
+ arc=2mm,
+ boxrule=0.8pt,
+ breakable
+}
+
+% Kolor nagłówków
+\usepackage{titlesec}
+\titleformat{\section}
+{\color{navy}\normalfont\Large\bfseries}
+{\thesection.}{0.7em}{}
+
+\titleformat{\subsection}
+{\color{navy}\normalfont\large\bfseries}
+{\thesubsection}{0.7em}{}
+
+
+
+
+
+
+
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+    \vspace{1cm}
+    \textbf{Materiał przygotowujący do egzaminu licencjackiego z fizyki}
+\end{center}
+
+\newpage
+
+\tableofcontents
+
+\newpage
+
+%================================================
+\section{Zasady dynamiki Newtona. Pęd. Zasada zachowania pędu}
+%================================================
+
+Mechanika klasyczna opisuje ruch ciał oraz przyczyny zmian ich ruchu. Jej podstawą są trzy zasady dynamiki sformułowane przez Isaaca Newtona.
+
+\textbf{Pierwsza zasada dynamiki Newtona}, nazywana zasadą bezwładności, mówi, że każde ciało pozostaje w spoczynku lub porusza się ruchem jednostajnym prostoliniowym, jeżeli wypadkowa sił działających na to ciało jest równa zeru. Zasada ta obowiązuje w inercjalnych układach odniesienia. Bezwładność jest właściwością materii polegającą na przeciwstawianiu się zmianom stanu ruchu.
+
+\textbf{Druga zasada dynamiki Newtona} określa zależność pomiędzy siłą działającą na ciało a zmianą jego pędu. Matematycznie zapisujemy ją jako:
+
+\[
+\vec{F}=\frac{d\vec{p}}{dt}
+\]
+
+Pęd definiujemy jako iloczyn masy i prędkości ciała:
+
+\[
+\vec{p}=m\vec{v}
+\]
+
+Jeżeli masa ciała jest stała, otrzymujemy klasyczną postać drugiej zasady dynamiki:
+
+\[
+\boxed{\vec{F}=m\vec{a}}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $\vec{F}$ -- siła wypadkowa działająca na ciało,
+    \item $m$ -- masa ciała,
+    \item $\vec{a}$ -- przyspieszenie ciała,
+    \item $\vec{p}$ -- pęd ciała,
+    \item $\vec{v}$ -- prędkość ciała.
+\end{itemize}
+
+Jednostką siły w układzie SI jest niuton:
+
+\[
+1\,N=1\,kg\cdot\frac{m}{s^2}
+\]
+
+\textbf{Trzecia zasada dynamiki Newtona} nazywana jest zasadą akcji i reakcji. Jeżeli ciało A działa na ciało B określoną siłą, to ciało B działa na ciało A siłą równą co do wartości, lecz przeciwnie skierowaną:
+
+\[
+\vec{F}_{AB}=-\vec{F}_{BA}
+\]
+
+Siły akcji i reakcji działają na różne ciała, dlatego nie równoważą się w równaniu ruchu pojedynczego ciała.
+
+\subsection*{Pęd i popęd siły}
+
+Pęd jest wektorową wielkością fizyczną charakteryzującą stan ruchu ciała. Jego wartość zależy od masy i prędkości. Jednostką pędu jest:
+
+\[
+[p]=kg\cdot\frac{m}{s}
+\]
+
+Zmiana pędu ciała pod wpływem działania siły w określonym czasie nazywana jest popędem siły:
+
+\[
+\vec{I}=\int_{t_1}^{t_2}\vec{F}(t)\,dt
+\]
+
+Związek pomiędzy popędem siły a zmianą pędu ma postać:
+
+\[
+\boxed{\vec{I}=\Delta\vec{p}}
+\]
+
+Dla siły stałej:
+
+\[
+\vec{I}=\vec{F}\Delta t
+\]
+
+\subsection*{Zasada zachowania pędu}
+
+Zasada zachowania pędu wynika z drugiej i trzeciej zasady dynamiki Newtona. Mówi ona, że jeżeli na układ ciał nie działa wypadkowa siła zewnętrzna, całkowity pęd układu pozostaje stały.
+
+\[
+\boxed{\vec{p}_{\mathrm{całk}}=\sum_{i=1}^{n}m_i\vec{v}_i
+=\mathrm{const}}
+\]
+
+Dla dwóch ciał:
+
+\[
+m_1\vec{v}_1+m_2\vec{v}_2
+=
+m_1\vec{v}_1'+m_2\vec{v}_2'
+\]
+
+gdzie prędkości z primem oznaczają prędkości po oddziaływaniu.
+
+Zasada zachowania pędu ma zastosowanie w analizie zderzeń sprężystych i niesprężystych. W zderzeniu sprężystym zachowany jest zarówno pęd, jak i całkowita energia kinetyczna. W zderzeniu niesprężystym zachowany jest pęd, natomiast część energii kinetycznej zostaje przekształcona w inne formy energii, np. energię wewnętrzną.
+
+Zasada zachowania pędu znajduje zastosowanie w opisie odrzutu, ruchu rakiet, zderzeń cząstek oraz wielu procesów mechanicznych.
+
+%================================================
+\section{Inercjalne i nieinercjalne układy odniesienia. Siły bezwładności}
+%================================================
+
+Układ odniesienia jest układem współrzędnych wraz z zegarem, względem którego opisujemy położenie i ruch ciał. Wybór układu odniesienia ma istotne znaczenie dla opisu zjawisk fizycznych, ponieważ ruch jest zawsze określany względem pewnego układu.
+
+\textbf{Inercjalny układ odniesienia} to taki układ, w którym spełniona jest pierwsza zasada dynamiki Newtona. Oznacza to, że ciało, na które nie działa żadna siła wypadkowa, pozostaje w spoczynku lub porusza się ruchem jednostajnym prostoliniowym.
+
+Każdy układ poruszający się względem układu inercjalnego ruchem jednostajnym prostoliniowym również jest układem inercjalnym.
+
+Przykładem przybliżonego układu inercjalnego może być układ związany z powierzchnią Ziemi w wielu doświadczeniach laboratoryjnych. W rzeczywistości Ziemia wykonuje ruch obrotowy i obiegowy, dlatego nie jest idealnym układem inercjalnym.
+
+\textbf{Nieinercjalny układ odniesienia} to układ poruszający się względem układu inercjalnego z przyspieszeniem. W takim układzie nie można bezpośrednio stosować drugiej zasady dynamiki Newtona bez uwzględnienia dodatkowych sił, nazywanych siłami bezwładności.
+
+\subsection*{Siła bezwładności}
+
+Jeżeli układ odniesienia porusza się z przyspieszeniem $\vec{a}_0$ względem układu inercjalnego, na ciało o masie $m$ wprowadzamy siłę bezwładności:
+
+\[
+\boxed{\vec{F}_b=-m\vec{a}_0}
+\]
+
+Znak minus oznacza, że siła bezwładności jest skierowana przeciwnie do przyspieszenia układu odniesienia.
+
+Przykładem jest pasażer samochodu, który podczas gwałtownego przyspieszania odczuwa pozorne działanie siły skierowanej do tyłu. Nie jest to rzeczywista siła pochodząca od dodatkowego oddziaływania, lecz skutek opisu ruchu w przyspieszającym układzie odniesienia.
+
+\subsection*{Siła odśrodkowa}
+
+W układzie obracającym się z prędkością kątową $\vec{\omega}$ występuje siła odśrodkowa. Dla ruchu po okręgu jej wartość wynosi:
+
+\[
+F_o=m\omega^2r
+\]
+
+Ponieważ $v=\omega r$, można ją również zapisać jako:
+
+\[
+F_o=\frac{mv^2}{r}
+\]
+
+Siła ta jest skierowana od osi obrotu na zewnątrz. Występuje w opisie zjawisk obserwowanych w obracających się układach odniesienia.
+
+\subsection*{Siła Coriolisa}
+
+W obracającym się układzie odniesienia na ciało poruszające się względem tego układu działa również siła Coriolisa:
+
+\[
+\boxed{\vec{F}_C=-2m\vec{\omega}\times\vec{v}'}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $m$ -- masa ciała,
+    \item $\vec{\omega}$ -- prędkość kątowa układu,
+    \item $\vec{v}'$ -- prędkość ciała względem układu obracającego się.
+\end{itemize}
+
+Siła Coriolisa ma duże znaczenie w opisie ruchu mas powietrza i oceanów na obracającej się Ziemi.
+
+Siły bezwładności są siłami pozornymi, ponieważ nie wynikają z bezpośredniego oddziaływania między ciałami. Wprowadza się je po to, aby można było stosować równania dynamiki w nieinercjalnych układach odniesienia.
+
+%================================================
+\section{Praca i energia. Energia kinetyczna i potencjalna. Siły zachowawcze}
+%================================================
+
+Praca i energia są podstawowymi wielkościami fizycznymi wykorzystywanymi do opisu ruchu oraz przemian zachodzących w przyrodzie.
+
+\textbf{Praca mechaniczna} jest wielkością określającą ilość energii przekazanej ciału przez siłę podczas jego przemieszczenia. Dla stałej siły i przesunięcia prostoliniowego pracę określamy wzorem:
+
+\[
+\boxed{W=Fs\cos\alpha}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $F$ -- wartość siły,
+    \item $s$ -- wartość przesunięcia,
+    \item $\alpha$ -- kąt pomiędzy kierunkiem siły i przesunięcia.
+\end{itemize}
+
+Jeżeli siła jest zmienna lub tor ruchu jest zakrzywiony, pracę obliczamy z całki:
+
+\[
+W=\int_A^B\vec{F}\cdot d\vec{r}
+\]
+
+Jednostką pracy jest dżul:
+
+\[
+1\,J=1\,N\cdot m
+\]
+
+Praca może być dodatnia, ujemna lub równa zeru. Praca dodatnia oznacza przekazywanie energii do ciała, natomiast praca ujemna oznacza, że siła odbiera energię mechaniczną ciału.
+
+\subsection*{Energia kinetyczna}
+
+Energia kinetyczna jest energią związaną z ruchem ciała. Dla punktu materialnego poruszającego się z prędkością $v$ wynosi:
+
+\[
+\boxed{E_k=\frac{mv^2}{2}}
+\]
+
+Energia kinetyczna jest wielkością skalarną i zawsze jest nieujemna.
+
+Z twierdzenia o pracy i energii kinetycznej wynika, że praca wykonana przez siłę wypadkową jest równa zmianie energii kinetycznej:
+
+\[
+\boxed{W=\Delta E_k=E_{k2}-E_{k1}}
+\]
+
+\subsection*{Energia potencjalna}
+
+Energia potencjalna jest związana z położeniem ciała w polu sił zachowawczych.
+
+Przykładem jest energia potencjalna grawitacji w pobliżu powierzchni Ziemi:
+
+\[
+E_p=mgh
+\]
+
+gdzie $h$ oznacza wysokość względem wybranego poziomu odniesienia.
+
+Innym przykładem jest energia potencjalna sprężystości sprężyny:
+
+\[
+\boxed{E_p=\frac{kx^2}{2}}
+\]
+
+gdzie $k$ jest współczynnikiem sprężystości, a $x$ wychyleniem sprężyny z położenia równowagi.
+
+\subsection*{Siły zachowawcze}
+
+Siła zachowawcza to siła, której praca zależy wyłącznie od położenia początkowego i końcowego ciała, a nie od drogi, po której ciało się porusza.
+
+Praca siły zachowawczej po zamkniętej drodze jest równa zeru:
+
+\[
+\oint\vec{F}\cdot d\vec{r}=0
+\]
+
+Do sił zachowawczych zaliczamy:
+\begin{itemize}
+    \item siłę grawitacji,
+    \item siłę elektrostatyczną,
+    \item siłę sprężystości.
+\end{itemize}
+
+Siłę zachowawczą można wyrazić za pomocą energii potencjalnej:
+
+\[
+\boxed{\vec{F}=-\nabla E_p}
+\]
+
+\subsection*{Zasada zachowania energii mechanicznej}
+
+Jeżeli na ciało działają wyłącznie siły zachowawcze, całkowita energia mechaniczna pozostaje stała:
+
+\[
+\boxed{E_m=E_k+E_p=\mathrm{const}}
+\]
+
+Oznacza to, że energia kinetyczna może zamieniać się w potencjalną i odwrotnie, ale ich suma nie ulega zmianie.
+
+Przykładem jest swobodny spadek ciała. W miarę zmniejszania wysokości maleje energia potencjalna, a rośnie energia kinetyczna.
+
+W obecności sił niezachowawczych, takich jak tarcie, energia mechaniczna może ulegać zmniejszeniu. Nie oznacza to jednak naruszenia zasady zachowania energii, ponieważ energia mechaniczna przekształca się np. w energię wewnętrzną.
+
+%================================================
+\section{Dynamika bryły sztywnej. Zasada zachowania momentu pędu}
+%================================================
+
+Bryła sztywna jest idealnym modelem ciała, w którym odległości pomiędzy dowolnymi punktami pozostają niezmienne podczas ruchu. W rzeczywistości każde ciało może ulegać odkształceniom, jednak w wielu zagadnieniach można je pominąć.
+
+Ruch bryły sztywnej można rozpatrywać jako ruch postępowy, obrotowy lub złożenie obu tych ruchów.
+
+\subsection*{Moment siły}
+
+Moment siły opisuje zdolność siły do wywoływania ruchu obrotowego. Definiujemy go jako iloczyn wektorowy wektora położenia i siły:
+
+\[
+\boxed{\vec{M}=\vec{r}\times\vec{F}}
+\]
+
+Wartość momentu siły wynosi:
+
+\[
+M=rF\sin\alpha
+\]
+
+gdzie:
+\begin{itemize}
+    \item $r$ -- odległość punktu przyłożenia siły od osi obrotu,
+    \item $F$ -- wartość siły,
+    \item $\alpha$ -- kąt pomiędzy wektorami $\vec r$ i $\vec F$.
+\end{itemize}
+
+Jednostką momentu siły jest niutonometr ($N\cdot m$).
+
+\subsection*{Moment bezwładności}
+
+Moment bezwładności określa opór bryły wobec zmiany jej ruchu obrotowego. Zależy od masy ciała oraz rozmieszczenia masy względem osi obrotu.
+
+Dla układu punktów materialnych:
+
+\[
+I=\sum_i m_ir_i^2
+\]
+
+Dla bryły o ciągłym rozkładzie masy:
+
+\[
+I=\int r^2\,dm
+\]
+
+Przykładowe momenty bezwładności:
+\begin{itemize}
+    \item cienki pierścień względem osi symetrii: $I=MR^2$,
+    \item pełny walec względem osi symetrii: $I=\frac12 MR^2$,
+    \item pełna kula względem osi przechodzącej przez środek: $I=\frac25 MR^2$,
+    \item pręt względem osi przechodzącej przez środek i prostopadłej do jego długości: $I=\frac1{12}ML^2$.
+\end{itemize}
+
+\subsection*{Dynamika ruchu obrotowego}
+
+Odpowiednikiem drugiej zasady dynamiki Newtona dla ruchu obrotowego jest zależność:
+
+\[
+\boxed{M=I\alpha}
+\]
+
+gdzie $\alpha$ oznacza przyspieszenie kątowe.
+
+Dla ruchu obrotowego energia kinetyczna wynosi:
+
+\[
+E_k=\frac12 I\omega^2
+\]
+
+gdzie $\omega$ jest prędkością kątową.
+
+\subsection*{Moment pędu}
+
+Moment pędu punktu materialnego względem wybranego punktu określa zależność:
+
+\[
+\boxed{\vec L=\vec r\times\vec p}
+\]
+
+Dla bryły obracającej się wokół ustalonej osi:
+
+\[
+L=I\omega
+\]
+
+Moment pędu jest wielkością wektorową.
+
+Zmiana momentu pędu w czasie jest równa momentowi sił zewnętrznych:
+
+\[
+\boxed{\frac{d\vec L}{dt}=\vec M_{\mathrm{zew}}}
+\]
+
+\subsection*{Zasada zachowania momentu pędu}
+
+Jeżeli wypadkowy moment sił zewnętrznych działających na układ jest równy zeru, całkowity moment pędu układu pozostaje stały:
+
+\[
+\boxed{\vec L=\mathrm{const}}
+\]
+
+Dla bryły obracającej się wokół ustalonej osi:
+
+\[
+I_1\omega_1=I_2\omega_2
+\]
+
+Zasada ta wyjaśnia wiele zjawisk obserwowanych w przyrodzie. Przykładem jest łyżwiarz wykonujący obrót. Gdy przyciąga ręce do ciała, zmniejsza moment bezwładności, a jego prędkość kątowa wzrasta. Moment pędu pozostaje przy tym zachowany.
+
+Zasada zachowania momentu pędu jest również wykorzystywana w mechanice nieba, analizie ruchu planet i satelitów oraz konstrukcji żyroskopów.
+
+%================================================
+\section{Oscylator harmoniczny i oscylator z tłumieniem oraz ich drgania niewymuszone. Drgania wymuszone i rezonans}
+%================================================
+
+Oscylator harmoniczny jest układem fizycznym wykonującym drgania wokół położenia równowagi pod wpływem siły proporcjonalnej do wychylenia i skierowanej przeciwnie do niego.
+
+Przykładem jest ciało zawieszone na sprężynie. Zgodnie z prawem Hooke'a siła sprężystości wynosi:
+
+\[
+F=-kx
+\]
+
+gdzie $k$ jest współczynnikiem sprężystości, a $x$ wychyleniem z położenia równowagi.
+
+Z drugiej zasady dynamiki Newtona:
+
+\[
+m\frac{d^2x}{dt^2}=-kx
+\]
+
+Otrzymujemy równanie oscylatora harmonicznego:
+
+\[
+\boxed{\ddot{x}+\omega_0^2x=0}
+\]
+
+gdzie częstość kołowa drgań własnych wynosi:
+
+\[
+\boxed{\omega_0=\sqrt{\frac{k}{m}}}
+\]
+
+Rozwiązaniem równania jest:
+
+\[
+x(t)=A\cos(\omega_0t+\varphi)
+\]
+
+gdzie:
+\begin{itemize}
+    \item $A$ -- amplituda drgań,
+    \item $\omega_0$ -- częstość kołowa,
+    \item $\varphi$ -- faza początkowa,
+    \item $t$ -- czas.
+\end{itemize}
+
+Okres drgań wynosi:
+
+\[
+T=\frac{2\pi}{\omega_0}
+=2\pi\sqrt{\frac{m}{k}}
+\]
+
+Częstotliwość drgań jest odwrotnością okresu:
+
+\[
+f=\frac{1}{T}
+\]
+
+Energia oscylatora harmonicznego jest sumą energii kinetycznej i potencjalnej:
+
+\[
+E=\frac12 mv^2+\frac12 kx^2
+\]
+
+W idealnym oscylatorze energia całkowita pozostaje stała.
+
+\subsection*{Oscylator z tłumieniem}
+
+W rzeczywistych układach występują siły oporu, które powodują zmniejszanie amplitudy drgań. Dla tłumienia proporcjonalnego do prędkości:
+
+\[
+F_t=-b\dot{x}
+\]
+
+Równanie ruchu przyjmuje postać:
+
+\[
+m\ddot{x}+b\dot{x}+kx=0
+\]
+
+Po podzieleniu przez masę:
+
+\[
+\ddot{x}+2\beta\dot{x}+\omega_0^2x=0
+\]
+
+gdzie:
+
+\[
+\beta=\frac{b}{2m}
+\]
+
+W zależności od wartości tłumienia rozróżniamy trzy przypadki:
+
+\begin{enumerate}
+    \item Tłumienie podkrytyczne -- układ wykonuje drgania o malejącej amplitudzie.
+    \item Tłumienie krytyczne -- układ powraca do położenia równowagi najszybciej bez wykonywania oscylacji.
+    \item Tłumienie nadkrytyczne -- układ powraca do równowagi bez oscylacji, wolniej niż w przypadku krytycznym.
+\end{enumerate}
+
+Dla tłumienia podkrytycznego rozwiązanie ma postać:
+
+\[
+x(t)=A_0e^{-\beta t}\cos(\omega_dt+\varphi)
+\]
+
+Częstość drgań tłumionych wynosi:
+
+\[
+\omega_d=\sqrt{\omega_0^2-\beta^2}
+\]
+
+\subsection*{Drgania wymuszone}
+
+Drgania wymuszone powstają, gdy na oscylator działa okresowa siła zewnętrzna. Dla wymuszenia harmonicznego:
+
+\[
+F(t)=F_0\cos(\omega t)
+\]
+
+Równanie ruchu przyjmuje postać:
+
+\[
+\boxed{m\ddot{x}+b\dot{x}+kx=F_0\cos(\omega t)}
+\]
+
+Po zaniku stanu przejściowego układ wykonuje drgania z częstotliwością wymuszającą. Amplituda zależy od częstości wymuszenia oraz tłumienia:
+
+\[
+A(\omega)=
+\frac{F_0}
+{\sqrt{(k-m\omega^2)^2+b^2\omega^2}}
+\]
+
+\subsection*{Rezonans}
+
+Rezonans jest zjawiskiem polegającym na osiąganiu dużej amplitudy drgań, gdy częstotliwość wymuszająca jest bliska częstotliwości własnej układu.
+
+W przypadku małego tłumienia maksimum amplitudy występuje w pobliżu:
+
+\[
+\omega\approx\omega_0
+\]
+
+Wzrost tłumienia powoduje zmniejszenie amplitudy rezonansowej i zmianę położenia maksimum.
+
+Rezonans występuje w wielu dziedzinach fizyki, między innymi w mechanice, akustyce i elektrotechnice. Jest wykorzystywany w instrumentach muzycznych, rezonatorach i urządzeniach pomiarowych. Może jednak prowadzić do niebezpiecznie dużych drgań konstrukcji mechanicznych.
+
+%================================================
+\section{Grawitacja: prawo grawitacji Newtona, prawa Keplera, grawitacyjna energia potencjalna}
+%================================================
+
+Grawitacja jest jednym z podstawowych oddziaływań występujących w przyrodzie. Jest odpowiedzialna między innymi za ruch planet wokół Słońca, ruch satelitów wokół Ziemi oraz spadanie ciał na powierzchnię planety.
+
+\subsection*{Prawo powszechnego ciążenia Newtona}
+
+Prawo powszechnego ciążenia mówi, że każde dwa ciała posiadające masę przyciągają się siłą wprost proporcjonalną do iloczynu ich mas i odwrotnie proporcjonalną do kwadratu odległości między ich środkami mas.
+
+\[
+\boxed{F=G\frac{m_1m_2}{r^2}}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $F$ -- wartość siły grawitacji,
+    \item $G$ -- stała grawitacji,
+    \item $m_1,m_2$ -- masy oddziałujących ciał,
+    \item $r$ -- odległość między środkami mas.
+\end{itemize}
+
+Stała grawitacji wynosi w przybliżeniu:
+
+\[
+G=6{,}674\cdot10^{-11}
+\frac{N\cdot m^2}{kg^2}
+\]
+
+Siła grawitacji jest zawsze siłą przyciągającą i działa wzdłuż prostej łączącej środki mas oddziałujących ciał.
+
+\subsection*{Natężenie pola grawitacyjnego}
+
+Natężenie pola grawitacyjnego definiujemy jako siłę grawitacji przypadającą na jednostkę masy próbnej:
+
+\[
+\vec{g}=\frac{\vec{F}}{m}
+\]
+
+Dla pola wytworzonego przez masę punktową:
+
+\[
+\boxed{g=\frac{GM}{r^2}}
+\]
+
+Na powierzchni Ziemi przyspieszenie grawitacyjne wynosi w przybliżeniu:
+
+\[
+g\approx9{,}81\,\frac{m}{s^2}
+\]
+
+Wartość przyspieszenia grawitacyjnego zależy od odległości od środka Ziemi.
+
+\subsection*{Prawa Keplera}
+
+Johannes Kepler sformułował trzy prawa opisujące ruch planet wokół Słońca.
+
+\textbf{Pierwsze prawo Keplera} mówi, że planety poruszają się po orbitach eliptycznych, a Słońce znajduje się w jednym z ognisk elipsy.
+
+\textbf{Drugie prawo Keplera} mówi, że promień wodzący planety zakreśla równe pola w równych odstępach czasu. Oznacza to, że planeta porusza się szybciej, gdy znajduje się bliżej Słońca, i wolniej, gdy znajduje się dalej.
+
+Prawo to jest konsekwencją zachowania momentu pędu w polu centralnym.
+
+\textbf{Trzecie prawo Keplera} określa zależność pomiędzy okresem obiegu planety a wielką półosią jej orbity:
+
+\[
+\boxed{\frac{T^2}{a^3}=\mathrm{const}}
+\]
+
+Dla planety o masie pomijalnej w porównaniu z masą Słońca:
+
+\[
+T^2=\frac{4\pi^2}{GM}a^3
+\]
+
+gdzie:
+\begin{itemize}
+    \item $T$ -- okres obiegu planety,
+    \item $a$ -- wielka półoś orbity,
+    \item $M$ -- masa ciała centralnego.
+\end{itemize}
+
+\subsection*{Grawitacyjna energia potencjalna}
+
+Energia potencjalna grawitacji opisuje energię związaną z położeniem ciała w polu grawitacyjnym.
+
+Dla ciała znajdującego się w pobliżu powierzchni Ziemi:
+
+\[
+E_p=mgh
+\]
+
+Dla dwóch ciał oddziałujących grawitacyjnie, przyjmując zerową energię potencjalną w nieskończoności:
+
+\[
+\boxed{E_p=-G\frac{Mm}{r}}
+\]
+
+Znak minus oznacza, że układ związany grawitacyjnie ma energię mniejszą od zera.
+
+Dla satelity poruszającego się po orbicie kołowej energia kinetyczna wynosi:
+
+\[
+E_k=\frac{GMm}{2r}
+\]
+
+Całkowita energia mechaniczna satelity wynosi:
+
+\[
+\boxed{E=-\frac{GMm}{2r}}
+\]
+
+Grawitacja ma podstawowe znaczenie w astronomii, kosmologii i mechanice nieba. Prawo Newtona pozwala opisywać ruch planet, satelitów i innych ciał niebieskich.
+
+%================================================
+\section{Statyka i dynamika płynów: prawo Pascala, prawo Archimedesa, równanie ciągłości strugi, równanie Bernoulliego}
+%================================================
+
+Płyny obejmują ciecze i gazy. Ich charakterystyczną cechą jest zdolność do płynięcia i przyjmowania kształtu naczynia. Statyka płynów zajmuje się płynami pozostającymi w spoczynku, natomiast dynamika płynów opisuje ich ruch.
+
+\subsection*{Ciśnienie hydrostatyczne}
+
+Ciśnienie jest definiowane jako stosunek siły nacisku do powierzchni, na którą ta siła działa:
+
+\[
+p=\frac{F}{S}
+\]
+
+Jednostką ciśnienia jest paskal:
+
+\[
+1\,Pa=1\,\frac{N}{m^2}
+\]
+
+W płynie znajdującym się w spoczynku ciśnienie rośnie wraz z głębokością. Zależność tę opisuje wzór:
+
+\[
+\boxed{p=p_0+\rho gh}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $p_0$ -- ciśnienie na powierzchni płynu,
+    \item $\rho$ -- gęstość płynu,
+    \item $g$ -- przyspieszenie grawitacyjne,
+    \item $h$ -- głębokość.
+\end{itemize}
+
+\subsection*{Prawo Pascala}
+
+Prawo Pascala mówi, że zmiana ciśnienia wywierana na płyn zamknięty w naczyniu jest przekazywana jednakowo we wszystkich kierunkach i do wszystkich punktów płynu.
+
+Matematycznie:
+
+\[
+\frac{F_1}{S_1}=\frac{F_2}{S_2}
+\]
+
+Stąd:
+
+\[
+F_2=F_1\frac{S_2}{S_1}
+\]
+
+Prawo Pascala jest wykorzystywane w urządzeniach hydraulicznych, takich jak podnośniki, prasy i hamulce hydrauliczne. Pozwala uzyskać dużą siłę przyłożoną do większego tłoka za pomocą mniejszej siły działającej na tłok o mniejszej powierzchni.
+
+\subsection*{Prawo Archimedesa}
+
+Prawo Archimedesa mówi, że na każde ciało zanurzone w płynie działa skierowana pionowo ku górze siła wyporu, której wartość jest równa ciężarowi płynu wypartego przez to ciało.
+
+\[
+\boxed{F_w=\rho gV}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $F_w$ -- siła wyporu,
+    \item $\rho$ -- gęstość płynu,
+    \item $V$ -- objętość wypartego płynu,
+    \item $g$ -- przyspieszenie grawitacyjne.
+\end{itemize}
+
+Jeżeli ciężar ciała jest większy od siły wyporu, ciało tonie. Jeżeli siła wyporu równoważy ciężar, ciało może pozostawać w równowadze. Jeżeli średnia gęstość ciała jest mniejsza od gęstości płynu, ciało może pływać na jego powierzchni.
+
+\subsection*{Równanie ciągłości strugi}
+
+Równanie ciągłości wynika z zasady zachowania masy. Dla przepływu ustalonego cieczy nieściśliwej strumień objętości jest stały.
+
+\[
+\boxed{A_1v_1=A_2v_2}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $A_1,A_2$ -- pola przekrojów przewodu,
+    \item $v_1,v_2$ -- prędkości przepływu.
+\end{itemize}
+
+Oznacza to, że w miejscu zwężenia przewodu prędkość przepływu cieczy wzrasta.
+
+Dla płynu ściśliwego ogólna postać równania ciągłości ma postać:
+
+\[
+\rho_1A_1v_1=\rho_2A_2v_2
+\]
+
+\subsection*{Równanie Bernoulliego}
+
+Równanie Bernoulliego jest konsekwencją zasady zachowania energii mechanicznej dla idealnego płynu, który przepływa ustalonym ruchem wzdłuż linii prądu.
+
+\[
+\boxed{
+p+\frac12\rho v^2+\rho gh=\mathrm{const}
+}
+\]
+
+W równaniu występują:
+\begin{itemize}
+    \item $p$ -- ciśnienie statyczne,
+    \item $\frac12\rho v^2$ -- ciśnienie dynamiczne,
+    \item $\rho gh$ -- składnik związany z wysokością.
+\end{itemize}
+
+Równanie Bernoulliego pokazuje, że suma tych trzech składników pozostaje stała wzdłuż linii prądu.
+
+Dla przepływu poziomego:
+
+\[
+p+\frac12\rho v^2=\mathrm{const}
+\]
+
+Oznacza to, że wzrost prędkości przepływu wiąże się ze spadkiem ciśnienia statycznego.
+
+Równanie Bernoulliego znajduje zastosowanie w analizie przepływu cieczy i gazów, pomiarach prędkości przepływu, działaniu zwężek Venturiego oraz w aerodynamice.
+
+%================================================
+% KONIEC CZĘŚCI 1
+%================================================
+
+
+
+
+
+
+
+
+
+
+
+
+%================================================
+\section{Transformacje Galileusza. Transformacja Lorentza. Relatywistyczne transformacje długości, prędkości i czasu. Relatywistyczny pęd i energia kinetyczna}
+%================================================
+
+Szczególna teoria względności została sformułowana przez Alberta Einsteina w 1905 roku. Opisuje ona zjawiska zachodzące przy prędkościach porównywalnych z prędkością światła w próżni.
+
+Podstawą szczególnej teorii względności są dwa postulaty:
+
+\begin{enumerate}
+    \item Prawa fizyki mają taką samą postać we wszystkich inercjalnych układach odniesienia.
+    \item Prędkość światła w próżni jest jednakowa dla wszystkich obserwatorów inercjalnych i wynosi:
+    \[
+    c\approx 3\cdot10^8\,\frac{m}{s}
+    \]
+\end{enumerate}
+
+\subsection*{Transformacje Galileusza}
+
+Transformacje Galileusza opisują zależności pomiędzy współrzędnymi przestrzennymi i czasem w dwóch inercjalnych układach odniesienia poruszających się względem siebie ze stałą prędkością.
+
+Rozważmy dwa układy odniesienia $S$ i $S'$. Układ $S'$ porusza się względem układu $S$ z prędkością $v$ wzdłuż osi $x$.
+
+Transformacje Galileusza mają postać:
+
+\[
+\boxed{
+\begin{aligned}
+x'&=x-vt\\
+y'&=y\\
+z'&=z\\
+t'&=t
+\end{aligned}
+}
+\]
+
+W mechanice klasycznej czas jest absolutny, co oznacza, że upływa jednakowo dla wszystkich obserwatorów.
+
+Z transformacji Galileusza wynika klasyczne prawo składania prędkości:
+
+\[
+\boxed{u'=u-v}
+\]
+
+Transformacje te są dobrym przybliżeniem dla prędkości znacznie mniejszych od prędkości światła.
+
+\subsection*{Transformacja Lorentza}
+
+Transformacja Lorentza zastępuje transformację Galileusza w szczególnej teorii względności. Uwzględnia ona stałość prędkości światła i prowadzi do zależności pomiędzy przestrzenią i czasem.
+
+Dla ruchu układu $S'$ względem układu $S$ wzdłuż osi $x$:
+
+\[
+\boxed{
+\begin{aligned}
+x'&=\gamma(x-vt)\\
+t'&=\gamma\left(t-\frac{vx}{c^2}\right)\\
+y'&=y\\
+z'&=z
+\end{aligned}
+}
+\]
+
+Współczynnik Lorentza wynosi:
+
+\[
+\boxed{
+\gamma=\frac{1}{\sqrt{1-\frac{v^2}{c^2}}}
+}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $v$ -- prędkość względna układów,
+    \item $c$ -- prędkość światła w próżni,
+    \item $\gamma$ -- współczynnik Lorentza.
+\end{itemize}
+
+Dla prędkości znacznie mniejszych od prędkości światła współczynnik $\gamma$ jest bliski jedności. Wtedy transformacja Lorentza przechodzi w transformację Galileusza.
+
+\subsection*{Relatywistyczna dylatacja czasu}
+
+Czas nie jest wielkością absolutną. Zależy od ruchu obserwatora względem badanego zjawiska.
+
+Czas własny $\Delta t_0$ jest mierzony przez obserwatora, względem którego oba zdarzenia zachodzą w tym samym miejscu.
+
+Dla obserwatora, względem którego zegar porusza się z prędkością $v$, odstęp czasu wynosi:
+
+\[
+\boxed{
+\Delta t=\gamma\Delta t_0
+}
+\]
+
+Oznacza to, że poruszający się zegar jest obserwowany jako odmierzający czas wolniej.
+
+Zjawisko to nazywamy dylatacją czasu.
+
+\subsection*{Relatywistyczne skrócenie długości}
+
+Długość ciała zależy od układu odniesienia, względem którego jest mierzona.
+
+Długość własna $L_0$ jest długością mierzoną w układzie, w którym ciało spoczywa.
+
+Dla obserwatora, względem którego ciało porusza się wzdłuż swojej długości z prędkością $v$, otrzymujemy:
+
+\[
+\boxed{
+L=\frac{L_0}{\gamma}
+=L_0\sqrt{1-\frac{v^2}{c^2}}
+}
+\]
+
+Skrócenie występuje wyłącznie w kierunku ruchu. Wymiary prostopadłe do kierunku ruchu nie ulegają zmianie.
+
+\subsection*{Relatywistyczne składanie prędkości}
+
+W szczególnej teorii względności prędkości nie dodają się zgodnie z klasyczną regułą Galileusza.
+
+Dla ruchu wzdłuż jednej osi:
+
+\[
+\boxed{
+u'=\frac{u-v}{1-\frac{uv}{c^2}}
+}
+\]
+
+Zależność ta gwarantuje, że prędkość światła pozostaje jednakowa w każdym inercjalnym układzie odniesienia.
+
+\subsection*{Relatywistyczny pęd}
+
+W mechanice klasycznej pęd definiowany jest jako iloczyn masy i prędkości. W teorii względności wprowadzamy pęd relatywistyczny:
+
+\[
+\boxed{
+\vec p=\gamma m\vec v
+}
+\]
+
+gdzie $m$ oznacza masę spoczynkową ciała.
+
+Dla prędkości znacznie mniejszych od prędkości światła wzór przechodzi w klasyczną zależność:
+
+\[
+\vec p=m\vec v
+\]
+
+\subsection*{Relatywistyczna energia}
+
+Całkowita energia relatywistyczna ciała wynosi:
+
+\[
+\boxed{E=\gamma mc^2}
+\]
+
+Energia spoczynkowa jest równa:
+
+\[
+\boxed{E_0=mc^2}
+\]
+
+Relacja ta jest jednym z najważniejszych wyników szczególnej teorii względności.
+
+Energia kinetyczna jest różnicą energii całkowitej i energii spoczynkowej:
+
+\[
+\boxed{
+E_k=(\gamma-1)mc^2
+}
+\]
+
+Dla małych prędkości, gdy $v\ll c$, otrzymujemy klasyczny wzór:
+
+\[
+E_k\approx\frac{mv^2}{2}
+\]
+
+Energia i pęd są powiązane relacją:
+
+\[
+\boxed{
+E^2=p^2c^2+m^2c^4
+}
+\]
+
+Szczególna teoria względności ma zastosowanie w fizyce cząstek elementarnych, akceleratorach, astrofizyce oraz systemach nawigacji satelitarnej.
+
+%================================================
+\section{Gaz doskonały, jego przemiany i równanie stanu}
+%================================================
+
+Gaz doskonały jest idealizowanym modelem gazu, w którym cząsteczki traktowane są jako punkty materialne, a ich własna objętość jest pomijalnie mała w porównaniu z objętością zajmowaną przez gaz.
+
+Zakłada się również, że:
+\begin{itemize}
+    \item cząsteczki poruszają się chaotycznie,
+    \item między zderzeniami nie oddziałują ze sobą,
+    \item zderzenia cząsteczek między sobą i ze ściankami naczynia są doskonale sprężyste,
+    \item czas trwania zderzeń jest pomijalnie krótki.
+\end{itemize}
+
+\subsection*{Równanie stanu gazu doskonałego}
+
+Stan gazu określają trzy podstawowe wielkości: ciśnienie $p$, objętość $V$ i temperatura bezwzględna $T$.
+
+Zależność pomiędzy tymi wielkościami opisuje równanie Clapeyrona:
+
+\[
+\boxed{pV=nRT}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $p$ -- ciśnienie gazu,
+    \item $V$ -- objętość gazu,
+    \item $n$ -- liczba moli,
+    \item $R$ -- uniwersalna stała gazowa,
+    \item $T$ -- temperatura bezwzględna w kelwinach.
+\end{itemize}
+
+Stała gazowa wynosi:
+
+\[
+R=8{,}314\,\frac{J}{mol\cdot K}
+\]
+
+Równanie można również zapisać w postaci:
+
+\[
+\boxed{pV=Nk_BT}
+\]
+
+gdzie $N$ oznacza liczbę cząsteczek, a $k_B$ jest stałą Boltzmanna:
+
+\[
+k_B=1{,}380649\cdot10^{-23}\,\frac{J}{K}
+\]
+
+\subsection*{Przemiany gazowe}
+
+Przemiana izotermiczna zachodzi przy stałej temperaturze:
+
+\[
+T=\mathrm{const}
+\]
+
+Z równania stanu gazu doskonałego wynika prawo Boyle'a-Mariotte'a:
+
+\[
+\boxed{pV=\mathrm{const}}
+\]
+
+Przemiana izobaryczna zachodzi przy stałym ciśnieniu:
+
+\[
+p=\mathrm{const}
+\]
+
+Objętość gazu jest wtedy proporcjonalna do temperatury bezwzględnej:
+
+\[
+\boxed{\frac{V}{T}=\mathrm{const}}
+\]
+
+Przemiana izochoryczna zachodzi przy stałej objętości:
+
+\[
+V=\mathrm{const}
+\]
+
+Ciśnienie jest proporcjonalne do temperatury bezwzględnej:
+
+\[
+\boxed{\frac{p}{T}=\mathrm{const}}
+\]
+
+Przemiana adiabatyczna zachodzi bez wymiany ciepła z otoczeniem:
+
+\[
+Q=0
+\]
+
+Dla odwracalnej przemiany adiabatycznej gazu doskonałego obowiązuje zależność Poissona:
+
+\[
+\boxed{pV^\kappa=\mathrm{const}}
+\]
+
+gdzie:
+
+\[
+\kappa=\frac{C_p}{C_V}
+\]
+
+jest wykładnikiem adiabaty.
+
+\subsection*{Praca gazu}
+
+Praca wykonana przez gaz podczas zmiany objętości wynosi:
+
+\[
+\boxed{W=\int_{V_1}^{V_2}p\,dV}
+\]
+
+Dla przemiany izobarycznej:
+
+\[
+W=p(V_2-V_1)
+\]
+
+Dla przemiany izotermicznej gazu doskonałego:
+
+\[
+\boxed{
+W=nRT\ln\frac{V_2}{V_1}
+}
+\]
+
+W przemianie izochorycznej praca jest równa zeru, ponieważ objętość się nie zmienia.
+
+\subsection*{Kinetyczna teoria gazów}
+
+Kinetyczna teoria gazów wyjaśnia makroskopowe właściwości gazu za pomocą ruchu jego cząsteczek.
+
+Ciśnienie gazu wynika z zderzeń cząsteczek ze ściankami naczynia.
+
+Zależność pomiędzy ciśnieniem a średnią energią kinetyczną ruchu postępowego cząsteczek ma postać:
+
+\[
+\boxed{
+pV=\frac{2}{3}N\overline{E_k}
+}
+\]
+
+Średnia energia kinetyczna jednej cząsteczki wynosi:
+
+\[
+\boxed{
+\overline{E_k}=\frac32 k_BT
+}
+\]
+
+Oznacza to, że temperatura bezwzględna jest miarą średniej energii kinetycznej chaotycznego ruchu postępowego cząsteczek.
+
+Gaz doskonały jest przybliżeniem rzeczywistych gazów, szczególnie dobrym przy stosunkowo niskich ciśnieniach i wysokich temperaturach.
+
+%================================================
+\section{Pierwsza zasada termodynamiki. Zasada ekwipartycji energii}
+%================================================
+
+Termodynamika zajmuje się badaniem przemian energii, ciepła, pracy oraz właściwości makroskopowych układów fizycznych.
+
+\subsection*{Energia wewnętrzna}
+
+Energia wewnętrzna jest sumą energii mikroskopowych składników układu. Obejmuje między innymi energię kinetyczną chaotycznego ruchu cząsteczek oraz energię ich wzajemnych oddziaływań.
+
+Dla gazu doskonałego energia wewnętrzna zależy wyłącznie od temperatury.
+
+Dla gazu jednoatomowego:
+
+\[
+\boxed{
+U=\frac32 nRT
+}
+\]
+
+Zmiana energii wewnętrznej wynosi:
+
+\[
+\Delta U=\frac32 nR\Delta T
+\]
+
+\subsection*{Pierwsza zasada termodynamiki}
+
+Pierwsza zasada termodynamiki jest zasadą zachowania energii dla procesów termodynamicznych.
+
+Jeżeli $Q$ oznacza ciepło dostarczone do układu, a $W$ pracę wykonaną przez układ, pierwszą zasadę termodynamiki zapisujemy jako:
+
+\[
+\boxed{
+\Delta U=Q-W
+}
+\]
+
+Oznacza to, że dostarczone ciepło może zwiększyć energię wewnętrzną układu lub zostać wykorzystane do wykonania pracy.
+
+W zapisie różniczkowym:
+
+\[
+dU=\delta Q-\delta W
+\]
+
+Dla pracy objętościowej:
+
+\[
+\delta W=p\,dV
+\]
+
+Zatem:
+
+\[
+\boxed{dU=\delta Q-p\,dV}
+\]
+
+\subsection*{Pierwsza zasada termodynamiki dla wybranych przemian}
+
+Przemiana izochoryczna:
+
+\[
+V=\mathrm{const},\qquad W=0
+\]
+
+Całe dostarczone ciepło zwiększa energię wewnętrzną:
+
+\[
+Q=\Delta U=nC_V\Delta T
+\]
+
+Przemiana izobaryczna:
+
+\[
+p=\mathrm{const}
+\]
+
+Ciepło dostarczone do gazu jest wykorzystywane do zwiększenia energii wewnętrznej oraz wykonania pracy:
+
+\[
+Q=nC_p\Delta T
+\]
+
+Przemiana izotermiczna gazu doskonałego:
+
+\[
+T=\mathrm{const}
+\]
+
+Ponieważ energia wewnętrzna gazu doskonałego zależy wyłącznie od temperatury:
+
+\[
+\Delta U=0
+\]
+
+W konsekwencji:
+
+\[
+Q=W
+\]
+
+Przemiana adiabatyczna:
+
+\[
+Q=0
+\]
+
+Otrzymujemy:
+
+\[
+\boxed{\Delta U=-W}
+\]
+
+Jeżeli gaz wykonuje pracę, jego energia wewnętrzna maleje.
+
+\subsection*{Pojemność cieplna i ciepło właściwe}
+
+Pojemność cieplna określa ilość ciepła potrzebną do podwyższenia temperatury ciała o jeden kelwin:
+
+\[
+C=\frac{Q}{\Delta T}
+\]
+
+Ciepło właściwe jest ilością ciepła potrzebną do podwyższenia temperatury jednostki masy substancji o jeden kelwin:
+
+\[
+\boxed{
+c_w=\frac{Q}{m\Delta T}
+}
+\]
+
+Dla gazów wyróżniamy molowe ciepło właściwe przy stałej objętości $C_V$ i przy stałym ciśnieniu $C_p$.
+
+Dla gazu doskonałego zachodzi zależność Mayera:
+
+\[
+\boxed{C_p-C_V=R}
+\]
+
+\subsection*{Zasada ekwipartycji energii}
+
+Zasada ekwipartycji energii mówi, że w klasycznej fizyce statystycznej na każdy niezależny kwadratowy stopień swobody przypada średnia energia:
+
+\[
+\boxed{\frac12 k_BT}
+\]
+
+Stopień swobody oznacza niezależny sposób ruchu lub magazynowania energii cząsteczki.
+
+Dla gazu jednoatomowego występują trzy stopnie swobody związane z ruchem postępowym w trzech kierunkach przestrzeni.
+
+Średnia energia jednej cząsteczki wynosi:
+
+\[
+\overline{E}=\frac32 k_BT
+\]
+
+Energia wewnętrzna gazu jednoatomowego:
+
+\[
+\boxed{U=\frac32 nRT}
+\]
+
+Dla gazu dwuatomowego w temperaturach, w których aktywne są trzy stopnie swobody ruchu postępowego i dwa stopnie swobody obrotowego:
+
+\[
+U=\frac52 nRT
+\]
+
+Dla gazu o $f$ aktywnych kwadratowych stopniach swobody:
+
+\[
+\boxed{U=\frac f2 nRT}
+\]
+
+Zasada ekwipartycji pozwala wyznaczać ciepła molowe gazów. W bardzo niskich temperaturach niektóre stopnie swobody mogą być niedostępne ze względu na efekty kwantowe.
+
+%================================================
+\section{Druga zasada termodynamiki. Ciepło zredukowane, entropia}
+%================================================
+
+Druga zasada termodynamiki określa kierunek przebiegu procesów zachodzących w przyrodzie. W przeciwieństwie do pierwszej zasady nie dotyczy jedynie bilansu energii, lecz również możliwości zachodzenia określonych przemian.
+
+\subsection*{Sformułowania drugiej zasady termodynamiki}
+
+Sformułowanie Clausiusa mówi, że niemożliwe jest samorzutne przekazywanie ciepła od ciała o niższej temperaturze do ciała o wyższej temperaturze bez wykonania pracy zewnętrznej.
+
+Sformułowanie Kelvina-Plancka mówi, że niemożliwe jest skonstruowanie silnika cieplnego, który w cyklu pracy pobierałby ciepło z jednego źródła i zamieniał je w całości na pracę.
+
+Oba sformułowania są równoważne.
+
+\subsection*{Silnik cieplny i sprawność}
+
+Silnik cieplny pobiera ciepło $Q_1$ ze źródła o wyższej temperaturze, wykonuje pracę $W$ i oddaje ciepło $Q_2$ do chłodnicy o niższej temperaturze.
+
+Z bilansu energii:
+
+\[
+W=Q_1-Q_2
+\]
+
+Sprawność silnika cieplnego określa stosunek wykonanej pracy do pobranego ciepła:
+
+\[
+\boxed{
+\eta=\frac{W}{Q_1}
+=1-\frac{Q_2}{Q_1}
+}
+\]
+
+Sprawność rzeczywistego silnika jest zawsze mniejsza od jedności.
+
+\subsection*{Cykl Carnota}
+
+Cykl Carnota jest idealnym odwracalnym cyklem termodynamicznym składającym się z dwóch przemian izotermicznych i dwóch przemian adiabatycznych.
+
+Sprawność silnika Carnota zależy wyłącznie od temperatur źródła ciepła i chłodnicy:
+
+\[
+\boxed{
+\eta_C=1-\frac{T_2}{T_1}
+}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $T_1$ -- temperatura źródła ciepła,
+    \item $T_2$ -- temperatura chłodnicy.
+\end{itemize}
+
+Temperatury należy podawać w kelwinach.
+
+Żaden rzeczywisty silnik pracujący pomiędzy tymi samymi temperaturami nie może osiągnąć sprawności większej od sprawności silnika Carnota.
+
+\subsection*{Ciepło zredukowane}
+
+Ciepło zredukowane jest ilorazem elementarnej ilości ciepła przekazanego w procesie i temperatury bezwzględnej, w której następuje przekazanie tego ciepła.
+
+\[
+\boxed{
+dQ_{\mathrm{red}}=\frac{\delta Q}{T}
+}
+\]
+
+Dla odwracalnego cyklu termodynamicznego obowiązuje równość Clausiusa:
+
+\[
+\boxed{
+\oint\frac{\delta Q}{T}=0
+}
+\]
+
+Dla cyklu nieodwracalnego zachodzi nierówność:
+
+\[
+\boxed{
+\oint\frac{\delta Q}{T}<0
+}
+\]
+
+Relacja ta stanowi jedną z matematycznych postaci drugiej zasady termodynamiki.
+
+\subsection*{Entropia}
+
+Entropia jest funkcją stanu opisującą kierunek procesów termodynamicznych oraz rozkład energii w układzie.
+
+Zmianę entropii w procesie odwracalnym definiujemy jako:
+
+\[
+\boxed{
+dS=\frac{\delta Q_{\mathrm{odwr}}}{T}
+}
+\]
+
+Dla procesu zachodzącego pomiędzy stanami 1 i 2:
+
+\[
+\Delta S=\int_1^2\frac{\delta Q_{\mathrm{odwr}}}{T}
+\]
+
+Jednostką entropii jest:
+
+\[
+[S]=\frac{J}{K}
+\]
+
+Dla układu izolowanego entropia nie maleje:
+
+\[
+\boxed{\Delta S\geq 0}
+\]
+
+W procesie odwracalnym entropia układu izolowanego pozostaje stała, natomiast w procesie nieodwracalnym wzrasta.
+
+\subsection*{Interpretacja statystyczna entropii}
+
+Statystyczne znaczenie entropii opisuje wzór Boltzmanna:
+
+\[
+\boxed{
+S=k_B\ln\Omega
+}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $k_B$ -- stała Boltzmanna,
+    \item $\Omega$ -- liczba dostępnych mikrostanów odpowiadających danemu stanowi makroskopowemu.
+\end{itemize}
+
+Im większa liczba możliwych mikrostanów, tym większa entropia układu.
+
+Entropia ma fundamentalne znaczenie w opisie procesów nieodwracalnych, wymiany ciepła, przemian fazowych i pracy silników cieplnych.
+
+%================================================
+\section{Siły spójności: napięcie powierzchniowe, włoskowatość. Ruchy Browna}
+%================================================
+
+Cząsteczki cieczy oddziałują ze sobą za pomocą sił międzycząsteczkowych. Siły te są odpowiedzialne za wiele zjawisk obserwowanych na powierzchni cieczy oraz wewnątrz niej.
+
+\subsection*{Siły spójności i przylegania}
+
+Siły spójności (kohezji) są siłami przyciągania pomiędzy cząsteczkami tej samej substancji.
+
+Siły przylegania (adhezji) występują pomiędzy cząsteczkami różnych substancji, na przykład pomiędzy cieczą i ścianką naczynia.
+
+Wzajemny stosunek tych sił wpływa na kształt powierzchni cieczy w pobliżu ścianek naczynia.
+
+\subsection*{Napięcie powierzchniowe}
+
+Napięcie powierzchniowe wynika z oddziaływań międzycząsteczkowych i powoduje, że powierzchnia cieczy zachowuje się podobnie do napiętej błony.
+
+Cząsteczki znajdujące się wewnątrz cieczy są przyciągane ze wszystkich stron. Cząsteczki znajdujące się na powierzchni mają inne otoczenie, dlatego występuje wypadkowy efekt sił skierowany do wnętrza cieczy.
+
+Współczynnik napięcia powierzchniowego definiujemy jako stosunek siły działającej stycznie do powierzchni do długości odcinka, na który ta siła działa:
+
+\[
+\boxed{
+\sigma=\frac{F}{l}
+}
+\]
+
+Jednostką napięcia powierzchniowego jest:
+
+\[
+[\sigma]=\frac{N}{m}
+\]
+
+Napięcie powierzchniowe można również zdefiniować jako energię potrzebną do zwiększenia powierzchni cieczy o jednostkę pola:
+
+\[
+\boxed{
+\sigma=\frac{\Delta E}{\Delta A}
+}
+\]
+
+Przykładami zjawisk związanych z napięciem powierzchniowym są:
+\begin{itemize}
+    \item tworzenie się kropli cieczy,
+    \item powstawanie baniek mydlanych,
+    \item utrzymywanie się niektórych lekkich owadów na powierzchni wody,
+    \item kształtowanie się powierzchni cieczy.
+\end{itemize}
+
+\subsection*{Ciśnienie pod powierzchnią zakrzywioną}
+
+Dla powierzchni kulistej różnica ciśnień po obu stronach powierzchni wynika z napięcia powierzchniowego.
+
+Dla pojedynczej powierzchni kulistej:
+
+\[
+\boxed{
+\Delta p=\frac{2\sigma}{r}
+}
+\]
+
+Dla bańki mydlanej, która posiada dwie powierzchnie:
+
+\[
+\boxed{
+\Delta p=\frac{4\sigma}{r}
+}
+\]
+
+gdzie $r$ oznacza promień powierzchni kulistej.
+
+\subsection*{Włoskowatość}
+
+Włoskowatość (kapilarność) jest zjawiskiem podnoszenia lub obniżania poziomu cieczy w bardzo cienkich rurkach, nazywanych kapilarami.
+
+Zjawisko zależy od napięcia powierzchniowego oraz stosunku sił kohezji i adhezji.
+
+Jeżeli siły adhezji pomiędzy cieczą a ściankami rurki przeważają nad siłami kohezji, ciecz zwilża ścianki i podnosi się w kapilarze.
+
+Jeżeli siły kohezji przeważają, ciecz może obniżać swój poziom.
+
+Wysokość podnoszenia lub obniżenia cieczy opisuje wzór:
+
+\[
+\boxed{
+h=\frac{2\sigma\cos\theta}{\rho gr}
+}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $\sigma$ -- napięcie powierzchniowe,
+    \item $\theta$ -- kąt zwilżania,
+    \item $\rho$ -- gęstość cieczy,
+    \item $g$ -- przyspieszenie grawitacyjne,
+    \item $r$ -- promień kapilary.
+\end{itemize}
+
+Włoskowatość ma znaczenie w transporcie wody w roślinach, przesiąkaniu cieczy przez materiały porowate oraz działaniu urządzeń laboratoryjnych.
+
+\subsection*{Ruchy Browna}
+
+Ruchy Browna są chaotycznymi ruchami drobnych cząstek zawieszonych w cieczy lub gazie.
+
+Zjawisko zostało zaobserwowane przez Roberta Browna w 1827 roku podczas obserwacji drobnych cząstek zawieszonych w wodzie.
+
+Przyczyną ruchów Browna są nieustanne, przypadkowe zderzenia cząsteczek płynu z zawieszonymi w nim cząstkami.
+
+Ruchy Browna stanowią dowód na istnienie i nieustanny ruch cząsteczek materii.
+
+\subsection*{Opis matematyczny ruchów Browna}
+
+Dla ruchu Browna średni kwadrat przemieszczenia w jednym wymiarze wynosi:
+
+\[
+\boxed{
+\langle x^2\rangle=2Dt
+}
+\]
+
+Dla trzech wymiarów:
+
+\[
+\boxed{
+\langle r^2\rangle=6Dt
+}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $D$ -- współczynnik dyfuzji,
+    \item $t$ -- czas,
+    \item $\langle r^2\rangle$ -- średni kwadrat przemieszczenia.
+\end{itemize}
+
+Dla kulistej cząstki o promieniu $a$, zawieszonej w płynie o lepkości dynamicznej $\eta$, współczynnik dyfuzji opisuje zależność Stokesa-Einsteina:
+
+\[
+\boxed{
+D=\frac{k_BT}{6\pi\eta a}
+}
+\]
+
+Ruchy Browna mają znaczenie w fizyce statystycznej, chemii, biologii oraz badaniach właściwości materii.
+
+%================================================
+\section{Zjawiska transportu w gazach: dyfuzja, przewodnictwo cieplne, lepkość, przewodnictwo elektryczne}
+%================================================
+
+Zjawiska transportu polegają na przenoszeniu określonych wielkości fizycznych w wyniku chaotycznego ruchu cząsteczek i ich oddziaływań.
+
+W gazach wyróżniamy między innymi:
+\begin{itemize}
+    \item dyfuzję -- transport masy,
+    \item przewodnictwo cieplne -- transport energii wewnętrznej,
+    \item lepkość -- transport pędu,
+    \item przewodnictwo elektryczne -- transport ładunku elektrycznego.
+\end{itemize}
+
+\subsection*{Dyfuzja}
+
+Dyfuzja jest procesem samorzutnego mieszania się substancji, wynikającym z chaotycznego ruchu cząsteczek.
+
+Występuje wskutek istnienia gradientu stężenia. Cząsteczki przemieszczają się statystycznie z obszarów o większym stężeniu do obszarów o mniejszym stężeniu.
+
+Pierwsze prawo Ficka opisuje strumień dyfundującej substancji:
+
+\[
+\boxed{
+\vec{J}=-D\nabla n
+}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $\vec J$ -- gęstość strumienia cząsteczek,
+    \item $D$ -- współczynnik dyfuzji,
+    \item $n$ -- koncentracja cząsteczek.
+\end{itemize}
+
+Znak minus oznacza, że transport zachodzi w kierunku malejącego stężenia.
+
+\subsection*{Przewodnictwo cieplne}
+
+Przewodnictwo cieplne polega na przekazywaniu energii wewnętrznej pomiędzy obszarami o różnych temperaturach bez makroskopowego transportu materii.
+
+Prawo Fouriera opisuje gęstość strumienia ciepła:
+
+\[
+\boxed{
+\vec q=-\lambda\nabla T
+}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $\vec q$ -- gęstość strumienia ciepła,
+    \item $\lambda$ -- współczynnik przewodnictwa cieplnego,
+    \item $\nabla T$ -- gradient temperatury.
+\end{itemize}
+
+Jednostką współczynnika przewodnictwa cieplnego jest:
+
+\[
+[\lambda]=\frac{W}{m\cdot K}
+\]
+
+Energia jest transportowana dzięki zderzeniom cząsteczek gazu.
+
+\subsection*{Lepkość}
+
+Lepkość jest właściwością płynu polegającą na przeciwstawianiu się wzajemnemu przesuwaniu sąsiednich warstw.
+
+W gazach lepkość wynika z transportu pędu przez cząsteczki przemieszczające się pomiędzy warstwami o różnych prędkościach.
+
+Prawo Newtona lepkości ma postać:
+
+\[
+\boxed{
+\tau=\eta\frac{dv}{dy}
+}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $\tau$ -- naprężenie styczne,
+    \item $\eta$ -- współczynnik lepkości dynamicznej,
+    \item $\frac{dv}{dy}$ -- gradient prędkości.
+\end{itemize}
+
+Jednostką lepkości dynamicznej jest:
+
+\[
+[\eta]=Pa\cdot s
+\]
+
+Lepkość ma znaczenie w opisie przepływu gazów, aerodynamice i procesach transportowych.
+
+\subsection*{Przewodnictwo elektryczne gazów}
+
+W normalnych warunkach wiele gazów jest bardzo słabymi przewodnikami elektryczności, ponieważ zawierają niewielką liczbę swobodnych nośników ładunku.
+
+Przewodnictwo elektryczne gazu pojawia się, gdy w wyniku jonizacji powstają elektrony i jony.
+
+Jonizacja może zachodzić pod wpływem:
+\begin{itemize}
+    \item wysokiej temperatury,
+    \item promieniowania jonizującego,
+    \item silnego pola elektrycznego,
+    \item oddziaływania z naładowanymi cząstkami.
+\end{itemize}
+
+Pod wpływem pola elektrycznego elektrony i jony poruszają się w przeciwnych kierunkach, powodując przepływ prądu elektrycznego.
+
+Gęstość prądu w przewodzącym gazie można opisać zależnością:
+
+\[
+\boxed{
+\vec j=\sigma_e\vec E
+}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $\vec j$ -- gęstość prądu elektrycznego,
+    \item $\sigma_e$ -- przewodność elektryczna,
+    \item $\vec E$ -- natężenie pola elektrycznego.
+\end{itemize}
+
+Współczynnik przewodności elektrycznej zależy między innymi od koncentracji nośników ładunku i ich ruchliwości.
+
+Przewodnictwo gazów jest wykorzystywane w lampach wyładowczych, neonowych, plazmie oraz urządzeniach wykorzystujących wyładowania elektryczne.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%================================================
+\section{Potencjał elektryczny, natężenie pola elektrycznego. Strumień pola elektrycznego. Prawo Gaussa}
+%================================================
+
+Elektrostatyka jest działem fizyki zajmującym się ładunkami elektrycznymi pozostającymi w spoczynku oraz polami elektrycznymi przez nie wytwarzanymi.
+
+\subsection*{Ładunek elektryczny}
+
+Ładunek elektryczny jest podstawową właściwością materii odpowiedzialną za oddziaływania elektromagnetyczne. Wyróżniamy dwa rodzaje ładunków: dodatnie i ujemne.
+
+Ładunki jednoimienne odpychają się, natomiast różnoimienne przyciągają się.
+
+Jednostką ładunku elektrycznego jest kulomb (C).
+
+Ładunek elementarny wynosi:
+
+\[
+e=1{,}602\cdot10^{-19}\,C
+\]
+
+Ładunek elektronu wynosi $-e$, a protonu $+e$.
+
+\begin{definicja}
+Ładunek elektryczny jest skwantowany, co oznacza, że jego wartość jest całkowitą wielokrotnością ładunku elementarnego:
+
+\[
+\boxed{q=ne}
+\]
+
+gdzie $n$ jest liczbą całkowitą.
+\end{definicja}
+
+\subsection*{Prawo Coulomba}
+
+Prawo Coulomba określa siłę wzajemnego oddziaływania dwóch punktowych ładunków elektrycznych.
+
+Wartość siły wynosi:
+
+\begin{wzor}
+\[
+\boxed{
+F=k\frac{|q_1q_2|}{r^2}
+}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $F$ -- wartość siły elektrostatycznej,
+    \item $q_1,q_2$ -- wartości ładunków,
+    \item $r$ -- odległość pomiędzy ładunkami,
+    \item $k$ -- stała Coulomba.
+\end{itemize}
+\[
+k=\frac{1}{4\pi\varepsilon_0}
+\]
+\end{wzor}
+
+Przenikalność elektryczna próżni wynosi:
+
+\[
+\varepsilon_0=8{,}854\cdot10^{-12}\,\frac{F}{m}
+\]
+
+Siła Coulomba działa wzdłuż prostej łączącej oba ładunki.
+
+\subsection*{Natężenie pola elektrycznego}
+
+Pole elektryczne jest obszarem przestrzeni, w którym na ładunek elektryczny działa siła elektrostatyczna.
+
+Natężenie pola elektrycznego definiujemy jako stosunek siły działającej na dodatni ładunek próbny do wartości tego ładunku:
+
+\begin{wzor}
+\[
+\boxed{\vec E=\frac{\vec F}{q}}
+\]
+
+Jednostka natężenia pola:
+
+\[
+[E]=\frac{N}{C}=\frac{V}{m}
+\]
+\end{wzor}
+
+Dla punktowego ładunku $Q$ natężenie pola wynosi:
+
+\[
+\boxed{
+E=\frac{1}{4\pi\varepsilon_0}
+\frac{|Q|}{r^2}
+}
+\]
+
+Kierunek wektora natężenia pola jest zgodny z kierunkiem siły działającej na dodatni ładunek próbny.
+
+\subsection*{Zasada superpozycji pól elektrycznych}
+
+Jeżeli pole elektryczne jest wytwarzane przez kilka ładunków, wypadkowe natężenie jest sumą wektorową natężeń pochodzących od poszczególnych ładunków:
+
+\[
+\boxed{
+\vec E=\sum_{i=1}^{n}\vec E_i
+}
+\]
+
+Zasada ta pozwala obliczać pole elektryczne układów wielu ładunków.
+
+\subsection*{Potencjał elektryczny}
+
+Potencjał elektryczny jest skalarną wielkością fizyczną określającą energię potencjalną przypadającą na jednostkę dodatniego ładunku próbnego.
+
+\begin{wzor}
+\[
+\boxed{V=\frac{E_p}{q}}
+\]
+
+Różnica potencjałów jest równa napięciu elektrycznemu:
+
+\[
+\boxed{U_{AB}=V_A-V_B}
+\]
+\end{wzor}
+
+Jednostką potencjału elektrycznego jest wolt (V).
+
+Potencjał pola punktowego ładunku wynosi:
+
+\[
+\boxed{
+V=\frac{1}{4\pi\varepsilon_0}\frac{Q}{r}
+}
+\]
+
+Potencjał jest wielkością skalarną, dlatego potencjały pochodzące od różnych ładunków dodają się algebraicznie.
+
+Związek pomiędzy natężeniem pola i potencjałem:
+
+\[
+\boxed{\vec E=-\nabla V}
+\]
+
+Oznacza to, że pole elektryczne jest skierowane w stronę malejącego potencjału.
+
+\subsection*{Strumień pola elektrycznego}
+
+Strumień pola elektrycznego określa ilość pola elektrycznego przechodzącego przez daną powierzchnię.
+
+Dla jednorodnego pola i płaskiej powierzchni:
+
+\[
+\boxed{
+\Phi_E=ES\cos\alpha
+}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $E$ -- natężenie pola,
+    \item $S$ -- pole powierzchni,
+    \item $\alpha$ -- kąt pomiędzy wektorem pola a wektorem normalnym do powierzchni.
+\end{itemize}
+
+Dla dowolnej powierzchni:
+
+\[
+\Phi_E=\int_S\vec E\cdot d\vec S
+\]
+
+\subsection*{Prawo Gaussa}
+
+Prawo Gaussa wiąże całkowity strumień pola elektrycznego przez powierzchnię zamkniętą z ładunkiem znajdującym się wewnątrz tej powierzchni.
+
+\begin{wzor}
+\[
+\boxed{
+\oint_S\vec E\cdot d\vec S
+=\frac{Q_{\mathrm{wew}}}{\varepsilon_0}
+}
+\]
+\end{wzor}
+
+Prawo Gaussa jest szczególnie przydatne w obliczaniu pól o wysokiej symetrii.
+
+Przykłady:
+\begin{itemize}
+    \item Pole ładunku punktowego:
+    \[
+    E=\frac{Q}{4\pi\varepsilon_0r^2}
+    \]
+    \item Pole nieskończonej płaszczyzny z ładunkiem o gęstości powierzchniowej $\sigma$:
+    \[
+    E=\frac{\sigma}{2\varepsilon_0}
+    \]
+    \item Pole wewnątrz idealnego przewodnika w równowadze elektrostatycznej:
+    \[
+    E=0
+    \]
+\end{itemize}
+
+\begin{egzamin}
+Należy pamiętać, że prawo Gaussa jest zawsze prawdziwe, ale jego bezpośrednie wykorzystanie do wyznaczania natężenia pola jest najprostsze w przypadku symetrii kulistej, cylindrycznej i płaskiej.
+\end{egzamin}
+
+%================================================
+\section{Dielektryk w polu elektrycznym. Polaryzacja dielektryka. Elektrostrykcja, piezoelektryczność, ferroelektryki. Pojemność kondensatora z dielektrykiem}
+%================================================
+
+Dielektryki są materiałami, które w normalnych warunkach nie przewodzą prądu elektrycznego w sposób typowy dla metali. Mogą jednak ulegać polaryzacji pod wpływem zewnętrznego pola elektrycznego.
+
+Przykładami dielektryków są szkło, porcelana, mika, tworzywa sztuczne i powietrze.
+
+\subsection*{Polaryzacja dielektryka}
+
+Polaryzacja dielektryka polega na uporządkowaniu ładunków elektrycznych w materiale pod wpływem zewnętrznego pola elektrycznego.
+
+Wyróżniamy:
+\begin{itemize}
+    \item polaryzację elektronową -- przesunięcie chmury elektronowej względem jądra atomowego,
+    \item polaryzację jonową -- względne przesunięcie jonów dodatnich i ujemnych,
+    \item polaryzację orientacyjną -- uporządkowanie istniejących dipoli elektrycznych.
+\end{itemize}
+
+Wielkością opisującą polaryzację jest wektor polaryzacji:
+
+\[
+\boxed{
+\vec P=\frac{\sum_i\vec p_i}{V}
+}
+\]
+
+gdzie $\vec p_i$ oznacza moment dipolowy, a $V$ objętość materiału.
+
+\subsection*{Wektor indukcji elektrycznej}
+
+W dielektrykach wprowadza się wektor indukcji elektrycznej:
+
+\[
+\boxed{
+\vec D=\varepsilon_0\vec E+\vec P
+}
+\]
+
+Dla liniowego, jednorodnego i izotropowego dielektryka:
+
+\[
+\boxed{
+\vec D=\varepsilon\vec E
+=\varepsilon_0\varepsilon_r\vec E
+}
+\]
+
+gdzie $\varepsilon_r$ jest względną przenikalnością elektryczną materiału.
+
+\subsection*{Kondensator z dielektrykiem}
+
+Kondensator jest układem dwóch przewodników oddzielonych izolatorem, czyli dielektrykiem. Służy do gromadzenia ładunku i energii elektrycznej.
+
+Pojemność kondensatora definiujemy jako stosunek zgromadzonego ładunku do napięcia pomiędzy okładkami:
+
+\begin{wzor}
+\[
+\boxed{C=\frac{Q}{U}}
+\]
+
+Jednostką pojemności jest farad (F).
+\end{wzor}
+
+Dla kondensatora płaskiego bez dielektryka:
+
+\[
+C_0=\frac{\varepsilon_0S}{d}
+\]
+
+Po wprowadzeniu dielektryka całkowicie wypełniającego przestrzeń między okładkami:
+
+\[
+\boxed{
+C=\frac{\varepsilon_0\varepsilon_rS}{d}
+}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $S$ -- powierzchnia okładek,
+    \item $d$ -- odległość między okładkami,
+    \item $\varepsilon_r$ -- względna przenikalność elektryczna.
+\end{itemize}
+
+Wprowadzenie dielektryka powoduje zwiększenie pojemności kondensatora $\varepsilon_r$ razy.
+
+\subsection*{Schemat kondensatora płaskiego}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\fill[blue!15] (0.9,0.2) rectangle (2.9,2.4);
+\draw[very thick,navy] (0.5,0) -- (0.5,2.6);
+\draw[very thick,navy] (3.3,0) -- (3.3,2.6);
+\draw[thick,red,->] (-0.5,1.3) -- (0.4,1.3);
+\draw[thick,blue,->] (3.4,1.3) -- (4.3,1.3);
+\node at (0.5,2.9) {$+$};
+\node at (3.3,2.9) {$-$};
+\node at (1.9,1.3) {Dielektryk};
+\draw[<->] (0.5,-0.4) -- (3.3,-0.4);
+\node at (1.9,-0.7) {$d$};
+\node at (4.3,2.2) {$S$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Energia kondensatora}
+
+Energia zgromadzona w kondensatorze wynosi:
+
+\[
+\boxed{
+E=\frac12 CU^2
+=\frac{Q^2}{2C}
+=\frac12 QU
+}
+\]
+
+Gęstość energii pola elektrycznego w liniowym dielektryku:
+
+\[
+w=\frac12\vec E\cdot\vec D
+\]
+
+\subsection*{Elektrostrykcja}
+
+Elektrostrykcja jest zjawiskiem zmiany wymiarów i kształtu dielektryka pod wpływem przyłożonego pola elektrycznego.
+
+Odkształcenie elektrostrykcyjne jest zwykle proporcjonalne do kwadratu natężenia pola:
+
+\[
+S\propto E^2
+\]
+
+Jest to efekt występujący w wielu materiałach dielektrycznych.
+
+\subsection*{Piezoelektryczność}
+
+Piezoelektryczność polega na powstawaniu ładunków elektrycznych na powierzchniach niektórych kryształów pod wpływem naprężeń mechanicznych.
+
+Występuje również efekt odwrotny: pod wpływem pola elektrycznego kryształ ulega odkształceniu.
+
+Przykładami materiałów piezoelektrycznych są kwarc i niektóre materiały ceramiczne.
+
+Zjawisko wykorzystuje się w:
+\begin{itemize}
+    \item czujnikach ciśnienia,
+    \item mikrofonach,
+    \item zapalnikach piezoelektrycznych,
+    \item przetwornikach ultradźwiękowych.
+\end{itemize}
+
+\subsection*{Ferroelektryki}
+
+Ferroelektryki są materiałami, które posiadają spontaniczną polaryzację elektryczną nawet bez zewnętrznego pola elektrycznego.
+
+Kierunek polaryzacji może być zmieniany przez przyłożenie odpowiednio silnego pola elektrycznego.
+
+Charakterystyczną cechą ferroelektryków jest histereza polaryzacji.
+
+Materiały te wykorzystuje się w pamięciach elektronicznych, kondensatorach i czujnikach.
+
+%================================================
+\section{Klasyczny model przewodnictwa elektrycznego}
+%================================================
+
+Przewodnictwo elektryczne metali polega na uporządkowanym ruchu swobodnych elektronów pod wpływem pola elektrycznego.
+
+Klasyczny model przewodnictwa został opisany między innymi przez Paula Drudego. Zakłada on, że elektrony przewodnictwa poruszają się pomiędzy zderzeniami w sposób podobny do cząsteczek gazu.
+
+\subsection*{Ruch elektronów w polu elektrycznym}
+
+W obecności pola elektrycznego na elektron działa siła:
+
+\[
+\vec F=-e\vec E
+\]
+
+Z drugiej zasady dynamiki:
+
+\[
+m\vec a=-e\vec E
+\]
+
+Elektrony wykonują chaotyczny ruch cieplny, na który nakłada się niewielka prędkość uporządkowana, nazywana prędkością dryfu.
+
+\subsection*{Prędkość dryfu}
+
+Prędkość dryfu jest średnią prędkością uporządkowanego ruchu nośników ładunku.
+
+W modelu Drudego:
+
+\[
+\boxed{
+\vec v_d=-\frac{e\tau}{m}\vec E
+}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $e$ -- wartość ładunku elementarnego,
+    \item $\tau$ -- średni czas pomiędzy zderzeniami,
+    \item $m$ -- masa elektronu,
+    \item $\vec E$ -- natężenie pola elektrycznego.
+\end{itemize}
+
+\subsection*{Gęstość prądu elektrycznego}
+
+Gęstość prądu jest określona zależnością:
+
+\[
+\vec j=-ne\vec v_d
+\]
+
+Po podstawieniu prędkości dryfu:
+
+\begin{wzor}
+\[
+\boxed{
+\vec j=\frac{ne^2\tau}{m}\vec E
+}
+\]
+
+Przewodność elektryczna wynosi:
+
+\[
+\boxed{
+\sigma=\frac{ne^2\tau}{m}
+}
+\]
+\end{wzor}
+
+gdzie $n$ jest koncentracją elektronów swobodnych.
+
+Otrzymujemy klasyczne prawo Ohma w postaci lokalnej:
+
+\[
+\vec j=\sigma\vec E
+\]
+
+\subsection*{Opór elektryczny}
+
+Opór przewodnika zależy od jego długości, pola przekroju i rodzaju materiału:
+
+\[
+\boxed{
+R=\rho_e\frac{l}{S}
+}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $\rho_e$ -- opór właściwy,
+    \item $l$ -- długość przewodnika,
+    \item $S$ -- pole przekroju.
+\end{itemize}
+
+Przewodność właściwa i opór właściwy są odwrotnościami:
+
+\[
+\sigma=\frac{1}{\rho_e}
+\]
+
+\subsection*{Ograniczenia modelu klasycznego}
+
+Model Drudego dobrze wyjaśnia podstawowe zjawiska przewodnictwa elektrycznego, ale nie opisuje wszystkich właściwości metali.
+
+Nie uwzględnia między innymi kwantowej natury elektronów oraz zakazu Pauliego. Dokładniejszy opis zapewnia teoria pasmowa ciał stałych.
+
+\begin{egzamin}
+Najważniejszy wniosek z modelu Drudego: przewodnictwo elektryczne metalu jest wynikiem uporządkowanego ruchu elektronów swobodnych, a opór wynika między innymi z ich rozpraszania.
+\end{egzamin}
+
+%================================================
+\section{Prawo Ohma. Siła elektromotoryczna. Reguły Kirchhoffa. Praca i moc prądu}
+%================================================
+
+Prąd elektryczny jest uporządkowanym ruchem ładunków elektrycznych. W przewodnikach metalicznych nośnikami prądu są elektrony.
+
+\subsection*{Natężenie prądu elektrycznego}
+
+Natężenie prądu określa ilość ładunku przepływającego przez przekrój przewodnika w jednostce czasu.
+
+\[
+\boxed{
+I=\frac{\Delta Q}{\Delta t}
+}
+\]
+
+Dla prądu zmiennego w czasie:
+
+\[
+I=\frac{dQ}{dt}
+\]
+
+Jednostką natężenia prądu jest amper (A).
+
+\subsection*{Prawo Ohma}
+
+Prawo Ohma opisuje zależność pomiędzy napięciem, natężeniem prądu i oporem elektrycznym.
+
+\begin{wzor}
+\[
+\boxed{U=IR}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $U$ -- napięcie elektryczne,
+    \item $I$ -- natężenie prądu,
+    \item $R$ -- opór elektryczny.
+\end{itemize}
+\end{wzor}
+
+Prawo Ohma obowiązuje dla elementów omowych w określonych warunkach fizycznych, na przykład przy stałej temperaturze.
+
+\subsection*{Charakterystyka prądowo-napięciowa}
+
+Dla przewodnika omowego zależność natężenia prądu od napięcia jest liniowa.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+width=9cm,height=5.5cm,
+axis lines=middle,
+xlabel={$U$ [V]},
+ylabel={$I$ [A]},
+xmin=0,xmax=5,
+ymin=0,ymax=5,
+grid=major,
+]
+\addplot[navy,very thick,domain=0:4.5,samples=50]{0.8*x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Nachylenie wykresu $I(U)$ jest równe konduktancji:
+
+\[
+G=\frac{1}{R}
+\]
+
+\subsection*{Siła elektromotoryczna}
+
+Siła elektromotoryczna (SEM) określa pracę wykonywaną przez źródło na jednostkę ładunku podczas przemieszczania go wewnątrz źródła.
+
+\[
+\boxed{
+\mathcal E=\frac{W}{q}
+}
+\]
+
+Jednostką SEM jest wolt.
+
+Źródłem SEM może być bateria, akumulator lub prądnica.
+
+Dla źródła o oporze wewnętrznym $r$ i oporze zewnętrznym $R$ natężenie prądu wynosi:
+
+\[
+\boxed{
+I=\frac{\mathcal E}{R+r}
+}
+\]
+
+Napięcie na zaciskach źródła podczas rozładowania:
+
+\[
+U=\mathcal E-Ir
+\]
+
+\subsection*{Pierwsze prawo Kirchhoffa}
+
+Pierwsze prawo Kirchhoffa wynika z zasady zachowania ładunku elektrycznego.
+
+Suma natężeń prądów wpływających do węzła jest równa sumie natężeń prądów z niego wypływających.
+
+\begin{wzor}
+\[
+\boxed{
+\sum I_k=0
+}
+\]
+
+przy odpowiednim przyjęciu znaków prądów.
+\end{wzor}
+
+\subsection*{Drugie prawo Kirchhoffa}
+
+Drugie prawo Kirchhoffa wynika z zasady zachowania energii.
+
+W dowolnym zamkniętym oczku obwodu suma algebraiczna napięć i sił elektromotorycznych jest równa zeru:
+
+\[
+\boxed{
+\sum_k U_k=0
+}
+\]
+
+W obwodzie szeregowym z jednym źródłem i oporami:
+
+\[
+\mathcal E-Ir-IR_1-IR_2=0
+\]
+
+\subsection*{Schemat prostego obwodu elektrycznego}
+
+\begin{center}
+\begin{tikzpicture}[circuit ee IEC,thick]
+\draw (0,0) to[battery={info={$\mathcal E$}}] (0,2.5)
+      -- (2,2.5)
+      to[resistor={info={$R$}}] (4.5,2.5)
+      -- (4.5,0)
+      -- (0,0);
+\draw[->,red,very thick] (1,1.4) arc[start angle=150,end angle=-130,radius=0.65];
+\node[red] at (1.6,1.2) {$I$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Praca i moc prądu elektrycznego}
+
+Praca prądu elektrycznego jest energią przekazaną przez pole elektryczne podczas przepływu ładunku.
+
+\[
+\boxed{
+W=UIt
+}
+\]
+
+Korzystając z prawa Ohma, otrzymujemy:
+
+\[
+W=I^2Rt
+\]
+
+oraz:
+
+\[
+W=\frac{U^2}{R}t
+\]
+
+Moc prądu elektrycznego wynosi:
+
+\begin{wzor}
+\[
+\boxed{
+P=UI=I^2R=\frac{U^2}{R}
+}
+\]
+\end{wzor}
+
+Jednostką mocy jest wat (W), a pracy i energii dżul (J).
+
+\begin{egzamin}
+Warto umieć wyjaśnić różnicę między SEM a napięciem na zaciskach źródła. SEM charakteryzuje źródło, natomiast napięcie zaciskowe może być mniejsze wskutek spadku napięcia na oporze wewnętrznym.
+\end{egzamin}
+
+%================================================
+\section{Prawo Ampere'a. Oddziaływanie dwóch przewodników z prądem. Indukcja elektromagnetyczna. Prawo Faradaya}
+%================================================
+
+Magnetyzm jest częścią elektromagnetyzmu opisującą pola magnetyczne oraz oddziaływania pomiędzy magnesami, prądami elektrycznymi i poruszającymi się ładunkami.
+
+\subsection*{Pole magnetyczne przewodnika z prądem}
+
+Przepływ prądu elektrycznego powoduje powstawanie pola magnetycznego wokół przewodnika.
+
+Dla długiego prostoliniowego przewodnika w próżni indukcja magnetyczna w odległości $r$ wynosi:
+
+\[
+\boxed{
+B=\frac{\mu_0 I}{2\pi r}
+}
+\]
+
+gdzie $\mu_0$ jest przenikalnością magnetyczną próżni:
+
+\[
+\mu_0\approx1{,}2566\cdot10^{-6}\,\frac{N}{A^2}
+\]
+
+\subsection*{Prawo Ampere'a}
+
+Prawo Ampere'a wiąże cyrkulację pola magnetycznego z prądem elektrycznym obejmowanym przez zamkniętą krzywą.
+
+W próżni, dla prądów stałych:
+
+\begin{wzor}
+\[
+\boxed{
+\oint\vec B\cdot d\vec l
+=\mu_0 I_{\mathrm{obejm}}
+}
+\]
+\end{wzor}
+
+Prawo Ampere'a jest szczególnie przydatne w przypadku symetrycznych rozkładów prądów.
+
+\subsection*{Oddziaływanie dwóch przewodników z prądem}
+
+Dwa równoległe przewodniki, przez które płyną prądy elektryczne, oddziałują na siebie magnetycznie.
+
+Jeżeli prądy płyną w tym samym kierunku, przewodniki przyciągają się.
+
+Jeżeli prądy płyną w przeciwnych kierunkach, przewodniki odpychają się.
+
+Siła działająca na jednostkę długości przewodnika wynosi:
+
+\[
+\boxed{
+\frac{F}{l}=\frac{\mu_0 I_1I_2}{2\pi r}
+}
+\]
+
+gdzie $r$ jest odległością pomiędzy przewodnikami.
+
+\subsection*{Strumień indukcji magnetycznej}
+
+Strumień indukcji magnetycznej przez powierzchnię określamy zależnością:
+
+\[
+\boxed{
+\Phi_B=BS\cos\alpha
+}
+\]
+
+Dla powierzchni o dowolnym kształcie:
+
+\[
+\Phi_B=\int_S\vec B\cdot d\vec S
+\]
+
+Jednostką strumienia magnetycznego jest weber (Wb).
+
+\subsection*{Indukcja elektromagnetyczna}
+
+Indukcja elektromagnetyczna polega na powstawaniu siły elektromotorycznej w obwodzie, gdy zmienia się strumień pola magnetycznego obejmowany przez ten obwód.
+
+Zjawisko odkrył Michael Faraday w 1831 roku.
+
+\subsection*{Prawo Faradaya-Lenza}
+
+Prawo Faradaya określa wartość indukowanej siły elektromotorycznej:
+
+\begin{wzor}
+\[
+\boxed{
+\mathcal E_{\mathrm{ind}}
+=-\frac{d\Phi_B}{dt}
+}
+\]
+
+Dla cewki o $N$ zwojach:
+
+\[
+\boxed{
+\mathcal E_{\mathrm{ind}}
+=-N\frac{d\Phi_B}{dt}
+}
+\]
+\end{wzor}
+
+Znak minus wynika z reguły Lenza.
+
+Reguła Lenza mówi, że kierunek prądu indukcyjnego jest taki, aby pole magnetyczne przez niego wytworzone przeciwdziałało zmianie strumienia, która wywołała indukcję.
+
+\subsection*{Indukcyjność własna}
+
+Zmiana natężenia prądu w cewce powoduje zmianę pola magnetycznego i powstawanie siły elektromotorycznej samoindukcji.
+
+\[
+\boxed{
+\mathcal E_L=-L\frac{dI}{dt}
+}
+\]
+
+gdzie $L$ oznacza indukcyjność cewki.
+
+Jednostką indukcyjności jest henr (H).
+
+Energia pola magnetycznego cewki wynosi:
+
+\[
+\boxed{
+E_B=\frac12 LI^2
+}
+\]
+
+\subsection*{Zastosowania indukcji elektromagnetycznej}
+
+Indukcja elektromagnetyczna jest wykorzystywana w:
+\begin{itemize}
+    \item prądnicach elektrycznych,
+    \item transformatorach,
+    \item silnikach indukcyjnych,
+    \item kuchenkach indukcyjnych,
+    \item ładowarkach indukcyjnych.
+\end{itemize}
+
+\begin{egzamin}
+Należy rozróżniać prawo Ampere'a, opisujące związek pola magnetycznego z prądem, od prawa Faradaya, opisującego powstawanie SEM wskutek zmiany strumienia magnetycznego.
+\end{egzamin}
+
+%================================================
+\section{Materia w polu magnetycznym. Diamagnetyki, paramagnetyki, ferromagnetyki}
+%================================================
+
+Materia umieszczona w zewnętrznym polu magnetycznym może zmieniać swoje właściwości magnetyczne. W zależności od odpowiedzi materiału na pole magnetyczne wyróżniamy diamagnetyki, paramagnetyki i ferromagnetyki.
+
+\subsection*{Wielkości opisujące pole magnetyczne}
+
+Indukcja magnetyczna $\vec B$ opisuje pole magnetyczne i siły działające na poruszające się ładunki.
+
+Wektor natężenia pola magnetycznego oznaczamy przez $\vec H$.
+
+Dla ośrodka liniowego, jednorodnego i izotropowego:
+
+\[
+\boxed{
+\vec B=\mu_0\mu_r\vec H
+}
+\]
+
+gdzie $\mu_r$ jest względną przenikalnością magnetyczną.
+
+Zależność pomiędzy indukcją, natężeniem pola i magnetyzacją:
+
+\[
+\boxed{
+\vec B=\mu_0(\vec H+\vec M)
+}
+\]
+
+\subsection*{Podatność magnetyczna}
+
+Magnetyzację materiału opisuje zależność:
+
+\[
+\vec M=\chi_m\vec H
+\]
+
+gdzie $\chi_m$ jest podatnością magnetyczną.
+
+Dla materiału liniowego:
+
+\[
+\boxed{
+\mu_r=1+\chi_m
+}
+\]
+
+\subsection*{Diamagnetyki}
+
+Diamagnetyki są materiałami, w których zewnętrzne pole magnetyczne wywołuje indukowaną magnetyzację skierowaną przeciwnie do tego pola.
+
+Ich podatność magnetyczna jest ujemna i niewielka:
+
+\[
+\chi_m<0
+\]
+
+Diamagnetyki są słabo odpychane przez niejednorodne pole magnetyczne.
+
+Przykładami są:
+\begin{itemize}
+    \item miedź,
+    \item bizmut,
+    \item srebro,
+    \item woda.
+\end{itemize}
+
+\subsection*{Paramagnetyki}
+
+Paramagnetyki posiadają atomy lub cząsteczki z trwałymi momentami magnetycznymi.
+
+W zewnętrznym polu magnetycznym momenty te częściowo ustawiają się zgodnie z kierunkiem pola.
+
+Podatność magnetyczna jest dodatnia i niewielka:
+
+\[
+\chi_m>0
+\]
+
+Paramagnetyki są słabo przyciągane przez pole magnetyczne.
+
+Przykładami są aluminium, platyna i tlen.
+
+\subsection*{Ferromagnetyki}
+
+Ferromagnetyki wykazują bardzo silne właściwości magnetyczne. Występują w nich obszary nazywane domenami magnetycznymi.
+
+W obrębie domen momenty magnetyczne są uporządkowane. W zewnętrznym polu magnetycznym domeny mogą zmieniać orientację, co prowadzi do silnej magnetyzacji materiału.
+
+Przykładami ferromagnetyków są:
+\begin{itemize}
+    \item żelazo,
+    \item kobalt,
+    \item nikiel.
+\end{itemize}
+
+\subsection*{Histereza magnetyczna}
+
+W ferromagnetykach zależność magnetyzacji od natężenia pola magnetycznego zależy od wcześniejszej historii magnesowania materiału.
+
+Zjawisko to nazywamy histerezą magnetyczną.
+
+Charakterystyczne wielkości to:
+\begin{itemize}
+    \item indukcja remanencji -- magnetyzacja pozostająca po usunięciu zewnętrznego pola,
+    \item pole koercji -- natężenie pola potrzebne do zmniejszenia magnetyzacji do zera.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+width=10cm,height=6cm,
+axis lines=middle,
+xlabel={$H$},
+ylabel={$B$},
+xmin=-3,xmax=3,
+ymin=-2.2,ymax=2.2,
+grid=major,
+]
+\addplot[navy,very thick,smooth] coordinates {
+(-2.8,-1.7) (-2.4,-1.9) (-1.5,-1.95)
+(-0.7,-1.85) (0,-1.5) (0.5,-0.6)
+(0.7,0) (1.2,1.4) (1.8,1.85)
+(2.5,1.95) (2.8,1.95)
+};
+\addplot[navy,very thick,smooth] coordinates {
+(2.8,1.7) (2.4,1.9) (1.5,1.95)
+(0.7,1.85) (0,1.5) (-0.5,0.6)
+(-0.7,0) (-1.2,-1.4) (-1.8,-1.85)
+(-2.5,-1.95) (-2.8,-1.95)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{egzamin}
+Najważniejsze różnice:
+\begin{itemize}
+    \item Diamagnetyki -- słabo odpychane przez pole.
+    \item Paramagnetyki -- słabo przyciągane przez pole.
+    \item Ferromagnetyki -- silnie przyciągane, mogą zachowywać namagnesowanie po usunięciu pola.
+\end{itemize}
+\end{egzamin}
+
+%================================================
+\section{Drgania własne i wymuszone w obwodach LC i RLC. Rezonans obwodu}
+%================================================
+
+Obwody elektryczne zawierające kondensatory i cewki mogą wykonywać drgania elektromagnetyczne. Energia jest okresowo przekazywana pomiędzy polem elektrycznym kondensatora i polem magnetycznym cewki.
+
+\subsection*{Obwód LC}
+
+Obwód LC składa się z kondensatora o pojemności $C$ i cewki o indukcyjności $L$.
+
+Po naładowaniu kondensatora i zamknięciu obwodu rozpoczynają się drgania elektromagnetyczne.
+
+Równanie obwodu idealnego LC:
+
+\[
+\boxed{
+L\frac{d^2q}{dt^2}+\frac{q}{C}=0
+}
+\]
+
+Po podzieleniu przez $L$:
+
+\[
+\frac{d^2q}{dt^2}+\frac{1}{LC}q=0
+\]
+
+Częstość kołowa drgań własnych wynosi:
+
+\begin{wzor}
+\[
+\boxed{
+\omega_0=\frac{1}{\sqrt{LC}}
+}
+\]
+
+Okres drgań:
+
+\[
+\boxed{
+T=2\pi\sqrt{LC}
+}
+\]
+\end{wzor}
+
+Ładunek kondensatora zmienia się harmonicznie:
+
+\[
+q(t)=Q_0\cos(\omega_0t+\varphi)
+\]
+
+Natężenie prądu wynosi:
+
+\[
+I(t)=\frac{dq}{dt}
+\]
+
+\subsection*{Energia obwodu LC}
+
+Energia elektryczna kondensatora:
+
+\[
+E_C=\frac{q^2}{2C}
+\]
+
+Energia magnetyczna cewki:
+
+\[
+E_L=\frac12 LI^2
+\]
+
+Całkowita energia obwodu idealnego:
+
+\[
+\boxed{
+E=\frac{q^2}{2C}+\frac12 LI^2=\mathrm{const}
+}
+\]
+
+Energia okresowo przechodzi pomiędzy kondensatorem i cewką.
+
+\subsection*{Obwód RLC}
+
+W rzeczywistych obwodach występuje opór elektryczny, powodujący rozpraszanie energii.
+
+Obwód RLC zawiera:
+\begin{itemize}
+    \item rezystor $R$,
+    \item cewkę $L$,
+    \item kondensator $C$.
+\end{itemize}
+
+Równanie swobodnych drgań obwodu szeregowego RLC:
+
+\[
+\boxed{
+L\ddot q+R\dot q+\frac{q}{C}=0
+}
+\]
+
+Po podzieleniu przez $L$:
+
+\[
+\ddot q+2\beta\dot q+\omega_0^2q=0
+\]
+
+gdzie:
+
+\[
+\beta=\frac{R}{2L},
+\qquad
+\omega_0=\frac{1}{\sqrt{LC}}
+\]
+
+Dla tłumienia podkrytycznego:
+
+\[
+q(t)=Q_0e^{-\beta t}\cos(\omega_dt+\varphi)
+\]
+
+Częstość drgań tłumionych:
+
+\[
+\boxed{
+\omega_d=\sqrt{\omega_0^2-\beta^2}
+}
+\]
+
+\subsection*{Drgania wymuszone w obwodzie RLC}
+
+Jeżeli do obwodu doprowadzimy napięcie sinusoidalnie zmienne:
+
+\[
+U(t)=U_0\cos(\omega t)
+\]
+
+obwód wykonuje drgania wymuszone.
+
+Impedancja szeregowego obwodu RLC wynosi:
+
+\[
+\boxed{
+Z=\sqrt{
+R^2+\left(\omega L-\frac{1}{\omega C}\right)^2
+}
+}
+\]
+
+Amplituda natężenia prądu:
+
+\[
+\boxed{
+I_0=\frac{U_0}{Z}
+}
+\]
+
+\subsection*{Rezonans elektryczny}
+
+Rezonans występuje, gdy reaktancja indukcyjna jest równa reaktancji pojemnościowej:
+
+\[
+\omega L=\frac{1}{\omega C}
+\]
+
+Częstość rezonansowa:
+
+\[
+\boxed{
+\omega_r=\frac{1}{\sqrt{LC}}
+}
+\]
+
+W rezonansie szeregowym RLC impedancja jest najmniejsza i wynosi:
+
+\[
+Z=R
+\]
+
+Natężenie prądu osiąga wtedy maksimum:
+
+\[
+I_{\max}=\frac{U_0}{R}
+\]
+
+\subsection*{Wykres rezonansu}
+
+Poniższy wykres przedstawia jakościowo zależność amplitudy prądu od częstości wymuszenia dla różnych wartości tłumienia.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+width=10cm,height=6cm,
+xlabel={Częstość wymuszenia $\omega/\omega_0$},
+ylabel={Amplituda prądu (względna)},
+xmin=0,xmax=2,
+ymin=0,ymax=1.2,
+grid=major,
+legend pos=north east
+]
+\addplot[navy,very thick,domain=0.2:2,samples=100]
+{0.12/sqrt((1-x^2)^2+0.12^2*x^2)};
+\addlegendentry{Małe tłumienie}
+\addplot[red,thick,domain=0.2:2,samples=100]
+{0.35/sqrt((1-x^2)^2+0.35^2*x^2)};
+\addlegendentry{Większe tłumienie}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{egzamin}
+W obwodzie LC częstotliwość własna zależy od indukcyjności i pojemności. W obwodzie RLC opór powoduje tłumienie drgań, a podczas rezonansu szeregowego impedancja osiąga minimum.
+\end{egzamin}
+
+\begin{definicja}
+**Podsumowanie punktów 14–20**
+
+\begin{itemize}
+    \item Prawo Gaussa opisuje związek strumienia pola elektrycznego z ładunkiem.
+    \item Dielektryk zwiększa pojemność kondensatora.
+    \item Model Drudego wyjaśnia przewodnictwo metali ruchem elektronów.
+    \item Prawo Ohma opisuje zależność napięcia, prądu i oporu.
+    \item Prawa Kirchhoffa wynikają z zasad zachowania ładunku i energii.
+    \item Prawo Ampere'a wiąże pole magnetyczne z prądem.
+    \item Prawo Faradaya opisuje indukcję elektromagnetyczną.
+    \item Materiały różnią się odpowiedzią na zewnętrzne pole magnetyczne.
+    \item Obwody LC i RLC mogą wykonywać drgania elektromagnetyczne.
+\end{itemize}
+\end{definicja}
+
+
+
+
+
+
+
+
+
+% =====================================================
+% ZAGADNIENIA 21-37
+% =====================================================
+
+\section{Fale i zjawiska falowe}
+
+\subsection{21. Fale mechaniczne}
+
+Fala mechaniczna jest zaburzeniem rozchodzącym się w ośrodku
+sprężystym. Przenosi energię, ale nie powoduje trwałego
+transportu materii.
+
+\textbf{Rodzaje fal:}
+\begin{itemize}
+    \item fale poprzeczne -- drgania są prostopadłe do kierunku
+    rozchodzenia się fali;
+    \item fale podłużne -- drgania odbywają się równolegle
+    do kierunku rozchodzenia się fali.
+\end{itemize}
+
+\textbf{Podstawowe wielkości:}
+\begin{itemize}
+    \item amplituda $A$ -- maksymalne wychylenie;
+    \item długość fali $\lambda$ -- odległość między punktami
+    o tej samej fazie;
+    \item okres $T$ -- czas jednego pełnego drgania;
+    \item częstotliwość $f$ -- liczba drgań w sekundzie;
+    \item prędkość fali $v$.
+\end{itemize}
+
+\begin{wzor}
+\[
+f=\frac{1}{T}
+\]
+\[
+v=\lambda f=\frac{\lambda}{T}
+\]
+\end{wzor}
+
+\begin{zapamietaj}
+Częstotliwość mierzymy w hercach (Hz), okres w sekundach (s),
+a prędkość w metrach na sekundę (m/s).
+\end{zapamietaj}
+
+\subsection{22. Interferencja fal}
+
+Interferencja to zjawisko nakładania się fal. Wypadkowe
+wychylenie jest sumą wychyleń poszczególnych fal.
+
+\textbf{Interferencja konstruktywna} -- fale wzmacniają się,
+gdy docierają w zgodnej fazie.
+
+\textbf{Interferencja destruktywna} -- fale osłabiają się
+lub wygaszają, gdy docierają w przeciwnej fazie.
+
+Warunek wzmocnienia:
+\[
+\Delta r=k\lambda
+\]
+
+Warunek wygaszenia:
+\[
+\Delta r=\left(k+\frac{1}{2}\right)\lambda
+\]
+
+gdzie $k=0,1,2,\ldots$.
+
+\begin{zapamietaj}
+Interferencja jest charakterystycznym zjawiskiem falowym.
+Występuje między innymi dla fal dźwiękowych i świetlnych.
+\end{zapamietaj}
+
+\subsection{23. Efekt Dopplera}
+
+Efekt Dopplera polega na zmianie obserwowanej częstotliwości
+fali wskutek ruchu źródła lub obserwatora.
+
+Przykład: syrena pojazdu wydaje się mieć wyższy dźwięk,
+gdy pojazd się zbliża, i niższy, gdy się oddala.
+
+Dla nieruchomego obserwatora i poruszającego się źródła:
+
+\[
+f'=f\frac{v}{v-v_s}
+\]
+
+dla źródła zbliżającego się.
+
+Dla źródła oddalającego się:
+
+\[
+f'=f\frac{v}{v+v_s}
+\]
+
+gdzie:
+\begin{itemize}
+    \item $f'$ -- częstotliwość odbierana;
+    \item $f$ -- częstotliwość emitowana;
+    \item $v$ -- prędkość fali w ośrodku;
+    \item $v_s$ -- prędkość źródła.
+\end{itemize}
+
+\begin{egzamin}
+Efekt Dopplera można zaobserwować dla dźwięku,
+światła i innych rodzajów fal.
+\end{egzamin}
+
+
+\section{Optyka falowa i geometryczna}
+
+\subsection{24. Widmo fal elektromagnetycznych}
+
+Fale elektromagnetyczne są rozchodzącymi się zaburzeniami
+pola elektrycznego i magnetycznego. Nie wymagają ośrodka
+materialnego i mogą rozchodzić się w próżni.
+
+Prędkość światła w próżni wynosi:
+
+\[
+c\approx 3\cdot10^8\ \mathrm{m/s}
+\]
+
+Zależność między długością fali i częstotliwością:
+
+\begin{wzor}
+\[
+c=\lambda f
+\]
+\[
+E=hf
+\]
+\end{wzor}
+
+Rodzaje promieniowania elektromagnetycznego:
+\begin{enumerate}
+    \item fale radiowe;
+    \item mikrofale;
+    \item podczerwień;
+    \item światło widzialne;
+    \item ultrafiolet;
+    \item promieniowanie rentgenowskie;
+    \item promieniowanie gamma.
+\end{enumerate}
+
+\begin{zapamietaj}
+Im większa częstotliwość promieniowania elektromagnetycznego,
+tym większa energia pojedynczego fotonu.
+\end{zapamietaj}
+
+\subsection{25. Dyfrakcja fal}
+
+Dyfrakcja, czyli ugięcie fali, występuje wtedy, gdy fala
+napotyka przeszkodę lub przechodzi przez szczelinę.
+
+Zjawisko jest szczególnie wyraźne, gdy rozmiar przeszkody
+lub szczeliny jest porównywalny z długością fali.
+
+Przykłady:
+\begin{itemize}
+    \item słyszenie dźwięku zza rogu;
+    \item ugięcie światła na szczelinie;
+    \item dyfrakcja promieniowania rentgenowskiego
+    na kryształach.
+\end{itemize}
+
+Dla pojedynczej szczeliny minima dyfrakcyjne spełniają:
+
+\[
+a\sin\theta=m\lambda
+\]
+
+gdzie $a$ oznacza szerokość szczeliny,
+a $m=1,2,3,\ldots$.
+
+\subsection{26. Odbicie i załamanie światła}
+
+\textbf{Odbicie światła} polega na zmianie kierunku
+rozchodzenia się światła na granicy ośrodków.
+
+Prawo odbicia:
+
+\[
+\alpha=\beta
+\]
+
+Kąt padania jest równy kątowi odbicia.
+Oba kąty mierzymy względem normalnej do powierzchni.
+
+\textbf{Załamanie światła} to zmiana kierunku rozchodzenia
+się światła przy przejściu między ośrodkami.
+
+Prawo Snelliusa:
+
+\begin{wzor}
+\[
+n_1\sin\alpha=n_2\sin\beta
+\]
+\[
+n=\frac{c}{v}
+\]
+\end{wzor}
+
+gdzie $n$ jest współczynnikiem załamania.
+
+\subsection{27. Soczewki i przyrządy optyczne}
+
+Soczewka jest przezroczystym elementem optycznym,
+który załamuje światło.
+
+\textbf{Rodzaje soczewek:}
+\begin{itemize}
+    \item skupiające -- skupiają równoległe promienie
+    w ognisku;
+    \item rozpraszające -- powodują rozbieganie się promieni.
+\end{itemize}
+
+Równanie soczewki cienkiej:
+
+\begin{wzor}
+\[
+\frac{1}{f}=\frac{1}{x}+\frac{1}{y}
+\]
+\[
+Z=\frac{1}{f}
+\]
+\end{wzor}
+
+gdzie:
+\begin{itemize}
+    \item $f$ -- ogniskowa;
+    \item $x$ -- odległość przedmiotu od soczewki;
+    \item $y$ -- odległość obrazu od soczewki;
+    \item $Z$ -- zdolność skupiająca.
+\end{itemize}
+
+Ogniskową podajemy w metrach, a zdolność skupiającą
+w dioptriach.
+
+Przykłady przyrządów optycznych:
+\begin{itemize}
+    \item lupa;
+    \item mikroskop;
+    \item luneta;
+    \item aparat fotograficzny;
+    \item oko.
+\end{itemize}
+
+\subsection{28. Polaryzacja światła}
+
+Światło jest falą elektromagnetyczną poprzeczną.
+Polaryzacja polega na uporządkowaniu kierunku drgań
+wektora pola elektrycznego.
+
+Światło niespolaryzowane ma wiele kierunków drgań,
+natomiast światło liniowo spolaryzowane drga w jednym
+określonym kierunku.
+
+Prawo Malusa:
+
+\[
+I=I_0\cos^2\alpha
+\]
+
+gdzie:
+\begin{itemize}
+    \item $I_0$ -- natężenie przed analizatorem;
+    \item $I$ -- natężenie po przejściu przez analizator;
+    \item $\alpha$ -- kąt między kierunkami polaryzacji.
+\end{itemize}
+
+Zastosowania polaryzacji:
+\begin{itemize}
+    \item okulary polaryzacyjne;
+    \item fotografia;
+    \item wyświetlacze LCD;
+    \item badanie naprężeń w materiałach.
+\end{itemize}
+
+
+\section{Fizyka atomowa i jądrowa}
+
+\subsection{29. Budowa atomu}
+
+Atom składa się z jądra atomowego i elektronów.
+
+Jądro atomowe zawiera:
+\begin{itemize}
+    \item protony -- mają ładunek dodatni;
+    \item neutrony -- nie mają ładunku elektrycznego.
+\end{itemize}
+
+Elektrony mają ładunek ujemny i zajmują stany kwantowe
+związane z atomem.
+
+Liczba atomowa $Z$ oznacza liczbę protonów.
+
+Liczba masowa $A$ oznacza sumę protonów i neutronów.
+
+\begin{wzor}
+\[
+A=Z+N
+\]
+\end{wzor}
+
+gdzie $N$ oznacza liczbę neutronów.
+
+Zapis jądra atomowego:
+
+\[
+{}^{A}_{Z}X
+\]
+
+Izotopy to atomy tego samego pierwiastka o tej samej
+liczbie protonów, ale różnej liczbie neutronów.
+
+\subsection{30. Kwantowanie energii}
+
+W fizyce kwantowej energia niektórych układów może
+przyjmować tylko określone, dyskretne wartości.
+
+Atom może przechodzić między poziomami energetycznymi,
+pochłaniając lub emitując foton.
+
+Energia fotonu:
+
+\begin{wzor}
+\[
+E=hf=\frac{hc}{\lambda}
+\]
+\[
+\Delta E=E_2-E_1
+\]
+\end{wzor}
+
+Przy przejściu elektronu z wyższego poziomu energetycznego
+na niższy atom emituje foton.
+
+Przy przejściu z niższego poziomu na wyższy atom
+pochłania energię.
+
+\subsection{31. Zjawisko fotoelektryczne}
+
+Zjawisko fotoelektryczne polega na emisji elektronów
+z powierzchni materiału pod wpływem padającego
+promieniowania elektromagnetycznego.
+
+Einstein wyjaśnił je, zakładając, że światło przekazuje
+energię w postaci fotonów.
+
+Równanie Einsteina:
+
+\begin{wzor}
+\[
+hf=W+\frac{mv_{\max}^2}{2}
+\]
+\[
+f_0=\frac{W}{h}
+\]
+\end{wzor}
+
+gdzie:
+\begin{itemize}
+    \item $hf$ -- energia fotonu;
+    \item $W$ -- praca wyjścia;
+    \item $\frac{mv_{\max}^2}{2}$ -- maksymalna energia
+    kinetyczna elektronu;
+    \item $f_0$ -- częstotliwość progowa.
+\end{itemize}
+
+Jeżeli częstotliwość światła jest mniejsza od progowej,
+elektrony nie zostaną wybite, nawet przy zwiększaniu
+natężenia światła.
+
+\subsection{32. Dualizm korpuskularno-falowy}
+
+Dualizm korpuskularno-falowy oznacza, że światło i cząstki
+materii wykazują zarówno właściwości falowe,
+jak i korpuskularne.
+
+Światło:
+\begin{itemize}
+    \item zachowuje się jak fala, np. podczas interferencji
+    i dyfrakcji;
+    \item zachowuje się jak strumień fotonów,
+    np. w zjawisku fotoelektrycznym.
+\end{itemize}
+
+Hipoteza de Broglie'a przypisuje cząstce o pędzie $p$
+długość fali:
+
+\begin{wzor}
+\[
+\lambda=\frac{h}{p}
+\]
+\[
+p=mv
+\]
+\[
+\lambda=\frac{h}{mv}
+\]
+\end{wzor}
+
+\subsection{33. Promieniotwórczość naturalna}
+
+Promieniotwórczość naturalna polega na samorzutnym rozpadzie
+niestabilnych jąder atomowych i emisji promieniowania.
+
+Podstawowe rodzaje promieniowania:
+
+\begin{itemize}
+    \item alfa ($\alpha$) -- jądra helu;
+    \item beta ($\beta$) -- elektrony lub pozytony;
+    \item gamma ($\gamma$) -- wysokoenergetyczne
+    promieniowanie elektromagnetyczne.
+\end{itemize}
+
+Podczas przemian jądrowych zachowane są liczba masowa
+i liczba atomowa.
+
+Podczas rozpadu alfa:
+\begin{itemize}
+    \item liczba masowa zmniejsza się o 4;
+    \item liczba atomowa zmniejsza się o 2.
+\end{itemize}
+
+\subsection{34. Prawo rozpadu promieniotwórczego}
+
+Rozpad promieniotwórczy jest procesem statystycznym.
+Nie można przewidzieć dokładnego momentu rozpadu
+pojedynczego jądra, ale można opisać zachowanie
+dużej liczby jąder.
+
+Prawo rozpadu:
+
+\begin{wzor}
+\[
+N(t)=N_0e^{-\lambda t}
+\]
+\[
+T_{1/2}=\frac{\ln 2}{\lambda}
+\]
+\[
+A=\lambda N
+\]
+\end{wzor}
+
+gdzie:
+\begin{itemize}
+    \item $N_0$ -- początkowa liczba jąder;
+    \item $N(t)$ -- liczba jąder pozostałych po czasie $t$;
+    \item $\lambda$ -- stała rozpadu;
+    \item $T_{1/2}$ -- okres półtrwania;
+    \item $A$ -- aktywność promieniotwórcza.
+\end{itemize}
+
+Jednostką aktywności jest bekerel (Bq).
+
+\textbf{Wykres rozpadu promieniotwórczego:}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm,
+    height=6cm,
+    xlabel={Czas w jednostkach okresu półtrwania},
+    ylabel={Pozostała liczba jąder (\%)},
+    xmin=0,xmax=5,
+    ymin=0,ymax=105,
+    grid=major,
+    title={Prawo rozpadu promieniotwórczego},
+    thick
+]
+\addplot[domain=0:5,samples=100,blue]
+{100*0.5^x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{zapamietaj}
+Po jednym okresie półtrwania pozostaje połowa jąder,
+po dwóch jedna czwarta, a po trzech jedna ósma
+początkowej liczby jąder.
+\end{zapamietaj}
+
+\subsection{35. Reakcje jądrowe: rozszczepienie i synteza}
+
+\textbf{Rozszczepienie jądra} polega na podziale ciężkiego
+jądra na lżejsze jądra. Procesowi może towarzyszyć emisja
+neutronów i uwolnienie energii.
+
+\textbf{Synteza jądrowa} polega na łączeniu lekkich jąder
+w cięższe jądra. Proces ten zachodzi między innymi
+we wnętrzach gwiazd.
+
+Energia może być uwalniana, ponieważ masa produktów
+reakcji może być mniejsza niż masa substratów.
+
+\begin{wzor}
+\[
+E=\Delta mc^2
+\]
+\end{wzor}
+
+Jest to równoważność masy i energii wynikająca
+ze szczególnej teorii względności.
+
+\subsection{36. Oddziaływanie promieniowania z materią}
+
+Promieniowanie może przekazywać energię materii
+na różne sposoby.
+
+Promieniowanie jonizujące ma wystarczającą energię,
+aby wywoływać jonizację atomów lub cząsteczek.
+
+Podstawowe pojęcia:
+\begin{itemize}
+    \item jonizacja -- powstawanie jonów;
+    \item wzbudzenie -- przejście atomu do stanu
+    o wyższej energii;
+    \item pochłanianie -- przekazywanie energii
+    promieniowania materii.
+\end{itemize}
+
+Prawo osłabienia promieniowania w jednorodnym ośrodku:
+
+\begin{wzor}
+\[
+I(x)=I_0e^{-\mu x}
+\]
+\end{wzor}
+
+gdzie:
+\begin{itemize}
+    \item $I_0$ -- natężenie początkowe;
+    \item $I(x)$ -- natężenie po przejściu przez warstwę
+    o grubości $x$;
+    \item $\mu$ -- liniowy współczynnik osłabienia.
+\end{itemize}
+
+Wartość współczynnika zależy od rodzaju promieniowania
+i właściwości materiału.
+
+\subsection{37. Szczególna teoria względności}
+
+Szczególna teoria względności Alberta Einsteina opiera się
+na dwóch postulatach:
+
+\begin{enumerate}
+    \item Prawa fizyki mają taką samą postać we wszystkich
+    inercjalnych układach odniesienia.
+    \item Prędkość światła w próżni jest taka sama
+    dla wszystkich obserwatorów inercjalnych.
+\end{enumerate}
+
+Ważne konsekwencje teorii:
+\begin{itemize}
+    \item dylatacja czasu -- ruchomy zegar jest obserwowany
+    jako odmierzający czas wolniej;
+    \item skrócenie długości -- długość obiektu
+    w kierunku ruchu jest mniejsza dla obserwatora,
+    względem którego obiekt się porusza;
+    \item równoważność masy i energii.
+\end{itemize}
+
+Czynnik Lorentza:
+
+\begin{wzor}
+\[
+\gamma=\frac{1}{\sqrt{1-\frac{v^2}{c^2}}}
+\]
+\end{wzor}
+
+Dylatacja czasu:
+
+\[
+\Delta t=\gamma\Delta t_0
+\]
+
+Skrócenie długości:
+
+\[
+L=\frac{L_0}{\gamma}
+\]
+
+Równoważność masy i energii:
+
+\[
+E=mc^2
+\]
+
+\textbf{Wykres czynnika Lorentza:}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm,
+    height=6cm,
+    xlabel={$v/c$},
+    ylabel={$\gamma$},
+    xmin=0,xmax=0.95,
+    ymin=1,ymax=4,
+    grid=major,
+    title={Zależność czynnika Lorentza od prędkości},
+    thick
+]
+\addplot[domain=0:0.95,samples=100,red]
+{1/sqrt(1-x^2)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{zapamietaj}
+Dla prędkości dużo mniejszych od prędkości światła
+efekty relatywistyczne są bardzo małe. Stają się
+wyraźne, gdy prędkość zbliża się do prędkości światła.
+\end{zapamietaj}
+
+% =====================================================
+% KONIEC ZAGADNIEŃ 21-37
+% =====================================================
+
+
+
+\end{document}
