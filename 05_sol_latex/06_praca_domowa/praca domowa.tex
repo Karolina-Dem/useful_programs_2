@@ -1,0 +1,800 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+
+\usepackage[margin=2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{xcolor}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker = {,}, per-mode = symbol}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, patterns, angles, quotes, calc}
+\usepackage[most]{tcolorbox}
+
+\definecolor{amber}{rgb}{1.0, 0.75, 0.0}
+
+\newtcolorbox{tresc}[1]{
+    colback=blue!4!white,
+    colframe=blue!65!black,
+    fonttitle=\bfseries,
+    title={#1},
+    boxrule=0.8pt,
+    arc=3pt
+}
+
+\newtcolorbox{teoria}{
+    colback=amber!6!white,
+    colframe=orange!70!black,
+    fonttitle=\bfseries,
+    title={Skad biora sie wzory i teoria},
+    boxrule=0.6pt,
+    arc=3pt
+}
+
+\title{\textbf{Podstawy Fizyki I -- Kompletny zbior zadan (1--26)}\\ \large Wyprowadzenia wzorow, rysunki i rozwiazania krok po kroku}
+\author{Opracowanie do Overleaf}
+\date{}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% =========================================================================
+% DZIAL I: DYNAMIKA PUNKTU MATERIALNEGO I UKLADOW CIAL (ZADANIA 1-13)
+% =========================================================================
+\section{Dynamika punktu materialnego i ukladow cial (Zadania 1--13)}
+
+% --- ZADANIE 1 ---
+\begin{tresc}{Zadanie 1}
+Znajdz efektywny wspolczynnik tarcia kol samochodu o nawierzchnie drogi, jezeli wiadomo, ze przy szybkosci samochodu $v_0 = \SI{10}{m/s}$ droga hamowania wynosi $s = \SI{8}{m}$. Przyjmij, ze podczas hamowania samochod poruszal sie ruchem jednostajnie opoznionym. \textit{(Odp. $0{,}625$)}
+\end{tresc}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[thick] (-1,0) -- (8,0);
+    \fill[pattern=north east lines] (-1,-0.25) rectangle (8,0);
+    \draw[rounded corners=2pt, fill=blue!65!black, draw=black] (0.5,0.2) rectangle (2.3,0.9);
+    \draw[fill=black!80] (0.95,0.2) circle (0.2);
+    \draw[fill=black!80] (1.85,0.2) circle (0.2);
+    \draw[-{Latex}, very thick, red!80!black] (1.4,0.55) -- (3.0,0.55) node[above] {$\vec{v}_0$};
+    \draw[-{Latex}, very thick, orange!80!black] (1.4,0.2) -- (0.2,0.2) node[below] {$\vec{T}$};
+    \draw[{Latex}-{Latex}, thick] (0.5,-0.55) -- (7.2,-0.55) node[midway, below] {$s = \SI{8}{m}$};
+    \draw[dashed] (0.5,0.2) -- (0.5,-0.65);
+    \draw[dashed] (7.2,0.2) -- (7.2,-0.65);
+    \fill[blue!70!black] (7.2,0.2) circle (2.5pt) node[above right] {$v_k = 0$};
+\end{tikzpicture}
+\end{center}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad bierze sie wzor na droge hamowania:} W ruchu jednostajnie opoznionym predkosc maleje liniowo: $v(t) = v_0 - at$, a droga wynosi $s(t) = v_0 t - \frac{1}{2}at^2$. Z warunku zatrzymania ($v = 0$) mamy $t_h = \frac{v_0}{a}$. Podstawiajac $t_h$ do wzoru na droge:
+    $$s = v_0\left(\frac{v_0}{a}\right) - \frac{1}{2}a\left(\frac{v_0}{a}\right)^2 = \frac{v_0^2}{a} - \frac{v_0^2}{2a} = \frac{v_0^2}{2a}$$
+    \item \textbf{Skad bierze sie zwiazek opóźnienia z tarciem:} Z II zasady dynamiki $m\vec{a} = \vec{F}_{\text{wyp}}$. Na poziomej drodze pionowe sily rownowaza sie ($N = mg$), a jedyna sila hamujaca jest sila tarcia $T = fN = fmg$. Stąd $ma = fmg \implies a = fg$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item Wyznaczamy opoznienie $a$ ze wzoru na droge hamowania:
+    $$a = \frac{v_0^2}{2s} = \frac{(\SI{10}{m/s})^2}{2 \cdot \SI{8}{m}} = \frac{100}{16} = \SI{6,25}{m/s^2}$$
+    \item Wyznaczamy wspolczynnik tarcia $f$ (przyjmujac $g = \SI{10}{m/s^2}$ zgodnie z wynikiem na liscie):
+    $$f = \frac{a}{g} = \frac{\SI{6,25}{m/s^2}}{\SI{10}{m/s^2}} = 0{,}625$$
+\end{enumerate}
+\textbf{Odpowiedz:} Efektywny wspolczynnik tarcia wynosi $f = 0{,}625$.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 2 ---
+\begin{tresc}{Zadanie 2}
+Samochod wjezdza w zakret o promieniu $R = \SI{50}{m}$ z predkoscia $v = \SI{72}{km/h}$. Oblicz minimalna wartosc wspolczynnika tarcia miedzy oponami a asfaltem, przy ktorej samochod przejedzie zakret bez poslizgu. \textit{(Odp. $0{,}8$)}
+\end{tresc}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    \draw[very thick, blue!70!black] (0,0) circle (2.2);
+    \draw[dashed] (0,0) -- (2.2,0) node[midway, below] {$R$};
+    \fill[black] (0,0) circle (2pt) node[below left] {$O$};
+    \fill[red!80!black] (2.2,0) circle (3.5pt);
+    \draw[-{Latex}, very thick, red!80!black] (2.2,0) -- (2.2,1.6) node[right] {$\vec{v}$};
+    \draw[-{Latex}, very thick, orange!80!black] (2.2,0) -- (0.9,0) node[above] {$\vec{F}_d = \vec{T}$};
+\end{tikzpicture}
+\end{center}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad bierze sie wzor na sile dosrodkowa:} W ruchu po okregu o promieniu $R$ ze stala wartoscia predkosci $v$ wektor predkosci zmienia kierunek, co daje przyspieszenie dosrodkowe $a_d = \frac{v^2}{R}$. Z II zasady dynamiki:
+    $$F_d = m a_d = \frac{mv^2}{R}$$
+    \item \textbf{Skad bierze sie warunek braku poslizgu:} Sila tarcia statycznego nie moze przekroczyc $T_{\max} = fN = fmg$. Graniczny brak poslizgu to $F_d = T_{\max}$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item Zamieniamy predkosc na jednostki SI:
+    $$v = \SI{72}{km/h} = \frac{72 \cdot \SI{1000}{m}}{\SI{3600}{s}} = \SI{20}{m/s}$$
+    \item Przyrownujemy sile dosrodkowa do maksymalnej sily tarcia:
+    $$\frac{mv^2}{R} = f_{\min} mg \implies f_{\min} = \frac{v^2}{gR}$$
+    \item Podstawiamy dane ($g = \SI{10}{m/s^2}$):
+    $$f_{\min} = \frac{(\SI{20}{m/s})^2}{\SI{10}{m/s^2} \cdot \SI{50}{m}} = \frac{400}{500} = 0{,}8$$
+\end{enumerate}
+\textbf{Odpowiedz:} Minimalny wspolczynnik tarcia wynosi $f_{\min} = 0{,}8$.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 3 ---
+\begin{tresc}{Zadanie 3}
+Oblicz o ile opadnie w dol wiszace poza stolem cialo o masie $m$ (rys. a) i o masie $2m$ (rys. b) w czasie $t = \SI{2}{s}$, jezeli tarcie pominiemy. (Na stole znajduja sie trzy polaczone klocki o masie $m$ kazdy).
+\end{tresc}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+    % Rysunek a
+    \node[font=\bfseries] at (2.5, 2.3) {Rys. a};
+    \draw[very thick] (0,0) -- (4.5,0) -- (4.5,-3.5);
+    \draw[fill=blue!25] (0.4,0) rectangle (1.2,0.7) node[midway] {$m$};
+    \draw[fill=blue!25] (1.6,0) rectangle (2.4,0.7) node[midway] {$m$};
+    \draw[fill=blue!25] (2.8,0) rectangle (3.6,0.7) node[midway] {$m$};
+    \draw[thick] (3.6,0.35) -- (4.7,0.35) -- (4.7,-1.5);
+    \draw[fill=red!25] (4.35,-1.5) rectangle (5.05,-2.2) node[midway] {$m$};
+    \draw[-{Latex}, thick, red!80!black] (4.7,-2.25) -- (4.7,-3.1) node[right] {$mg$};
+
+    % Rysunek b
+    \node[font=\bfseries] at (9.5, 2.3) {Rys. b};
+    \draw[very thick] (7,0) -- (11.5,0) -- (11.5,-3.5);
+    \draw[fill=blue!25] (7.4,0) rectangle (8.2,0.7) node[midway] {$m$};
+    \draw[fill=blue!25] (8.6,0) rectangle (9.4,0.7) node[midway] {$m$};
+    \draw[fill=blue!25] (9.8,0) rectangle (10.6,0.7) node[midway] {$m$};
+    \draw[thick] (10.6,0.35) -- (11.7,0.35) -- (11.7,-1.5);
+    \draw[fill=red!35] (11.25,-1.5) rectangle (12.15,-2.4) node[midway] {$2m$};
+    \draw[-{Latex}, thick, red!80!black] (11.7,-2.45) -- (11.7,-3.35) node[right] {$2mg$};
+\end{tikzpicture}
+\end{center}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad bierze sie wzor na przyspieszenie ukladu:} Pisze sie II zasade dynamiki dla kazdego klocka osobno (naprezenia nici skracaja sie przy dodawaniu rownan stronami, bo sa silami wewnetrznymi ukladu). Zostaje:
+    $$m_{\text{calk}} \cdot a = F_{\text{zewn}} \implies a = \frac{F_{\text{zewn}}}{m_{\text{calk}}}$$
+    \item \textbf{Skad bierze sie wzor na droge $h$:} Z kinematyki ruchu jednostajnie przyspieszonego bez predkosci poczatkowej: $h = \frac{1}{2}at^2$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Przypadek a)} (na stole $3m$, wisi $m$): masa calkowita $m_{\text{calk},a} = 4m$, sila napedzajaca $F_a = mg$:
+    $$a_a = \frac{mg}{4m} = \frac{g}{4}, \qquad h_a = \frac{1}{2}\cdot\frac{g}{4}\cdot t^2 = \frac{9{,}81 \cdot 4}{8} \approx \SI{4,91}{m} \quad (\SI{5}{m}\text{ dla }g=\SI{10}{m/s^2})$$
+    \item \textbf{Przypadek b)} (na stole $3m$, wisi $2m$): masa calkowita $m_{\text{calk},b} = 5m$, sila napedzajaca $F_b = 2mg$:
+    $$a_b = \frac{2mg}{5m} = \frac{2}{5}g, \qquad h_b = \frac{1}{2}\cdot\frac{2}{5}g\cdot t^2 = \frac{1}{5}\cdot 9{,}81 \cdot 4 \approx \SI{7,85}{m} \quad (\SI{8}{m}\text{ dla }g=\SI{10}{m/s^2})$$
+\end{enumerate}
+\textbf{Odpowiedz:} W przypadku a) cialo opadnie o ok. $\SI{4,91}{m}$ ($\SI{5}{m}$), a w przypadku b) o ok. $\SI{7,85}{m}$ ($\SI{8}{m}$).
+
+\vspace{0.4cm}
+
+% --- ZADANIE 4 ---
+\begin{tresc}{Zadanie 4}
+Klocek $S$ ma mase $m_1 = \SI{3,3}{kg}$ i moze poruszac sie bez tarcia po poziomej powierzchni. Klocek $W$ ma mase $m_2 = \SI{2,1}{kg}$. Wyznacz przyspieszenie klocka $S$, przyspieszenie klocka $W$ oraz naprezenie liny. \textit{(Odp. $\SI{3,8}{m/s^2}$, $\SI{13}{N}$)}
+\end{tresc}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    \draw[very thick] (0,0) -- (4.5,0) -- (4.5,-3.2);
+    \draw[fill=blue!25] (0.7,0) rectangle (1.8,0.9) node[midway] {$S\ (m_1)$};
+    \draw[thick] (1.8,0.45) -- (4.65,0.45) -- (4.65,-1.3);
+    \draw[fill=red!25] (4.2,-1.3) rectangle (5.1,-2.2) node[midway] {$W\ (m_2)$};
+    \draw[-{Latex}, thick, green!50!black] (1.8,0.45) -- (2.7,0.45) node[above] {$\vec{N}$};
+    \draw[-{Latex}, thick, green!50!black] (4.65,-1.3) -- (4.65,-0.6) node[right] {$\vec{N}$};
+    \draw[-{Latex}, thick, red!80!black] (4.65,-2.2) -- (4.65,-3.0) node[right] {$m_2\vec{g}$};
+\end{tikzpicture}
+\end{center}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad bierze sie uklad rownan:} Rozpisujemy II zasade dynamiki dla kazdego klocka wzdloz liny (ktora jest nierozciagliwa, wiec $a_1 = a_2 = a$):
+    $$\begin{cases} m_1 a = N \\ m_2 a = m_2 g - N \end{cases}$$
+    Dodajac rownania stronami, eliminujemy niewiadoma $N$ (bo $+N - N = 0$).
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item Dodajemy rownania stronami:
+    $$(m_1 + m_2)a = m_2 g \implies a = \frac{m_2}{m_1 + m_2}g = \frac{2{,}1}{3{,}3 + 2{,}1}\cdot 9{,}81 \approx \SI{3,815}{m/s^2} \approx \SI{3,8}{m/s^2}$$
+    \item Wyznaczamy naprezenie liny $N$:
+    $$N = m_1 a = 3{,}3 \cdot 3{,}815 \approx \SI{12,59}{N} \approx \SI{13}{N}$$
+\end{enumerate}
+\textbf{Odpowiedz:} Przyspieszenie wynosi ok. $\SI{3,8}{m/s^2}$, a naprezenie liny ok. $\SI{13}{N}$.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 5 ---
+\begin{tresc}{Zadanie 5}
+Na stole przymocowano jedna za druga masy $m_1, m_2, m_3$, polaczone ze soba nicmi i ciagniete przez wiszaca na bloczku mase $M$. Znajdz przyspieszenie ukladu oraz naprezenia wszystkich nici ($F_1, F_2, F_3$). Tarcie o plaszczyzne stolu i tarcie w bloczku pominac.
+\end{tresc}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+    \draw[very thick] (0,0) -- (7.5,0) -- (7.5,-3.5);
+    \draw[fill=blue!25] (0.5,0) rectangle (1.5,0.8) node[midway] {$m_3$};
+    \draw[fill=blue!25] (2.5,0) rectangle (3.5,0.8) node[midway] {$m_2$};
+    \draw[fill=blue!25] (4.5,0) rectangle (5.5,0.8) node[midway] {$m_1$};
+    \draw[thick] (1.5,0.4) -- (2.5,0.4) node[midway, above] {$F_3$};
+    \draw[thick] (3.5,0.4) -- (4.5,0.4) node[midway, above] {$F_2$};
+    \draw[thick] (5.5,0.4) -- (7.7,0.4) -- (7.7,-1.5);
+    \node[above] at (6.5,0.4) {$F_1$};
+    \draw[fill=red!25] (7.25,-1.5) rectangle (8.15,-2.4) node[midway] {$M$};
+\end{tikzpicture}
+\end{center}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad biora sie wzory na naprezenia:} Kazda nić ciagnie tylko te masy, ktore znajduja sie „za nia” w kierunku przeciwnym do ruchu (zgodnie z II zasada dynamiki zastosowana do podukladu ciagnietych mas).
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item Rownania ruchu dla poszczegolnych mas:
+    $$m_3 a = F_3, \qquad m_2 a = F_2 - F_3, \qquad m_1 a = F_1 - F_2, \qquad Ma = Mg - F_1$$
+    \item Po zsumowaniu stronami:
+    $$a = \frac{M}{m_1 + m_2 + m_3 + M}g$$
+    \item Naprezenia kolejnych nici:
+    $$F_3 = m_3 a = \frac{m_3 M g}{m_1 + m_2 + m_3 + M}, \quad F_2 = (m_2 + m_3)a = \frac{(m_2 + m_3)Mg}{m_1 + m_2 + m_3 + M}, \quad F_1 = (m_1 + m_2 + m_3)a = \frac{(m_1 + m_2 + m_3)Mg}{m_1 + m_2 + m_3 + M}$$
+\end{enumerate}
+\textbf{Odpowiedz:} Przyspieszenie i naprezenia nici wyrazaja powyzsze wzory.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 6 ---
+\begin{tresc}{Zadanie 6}
+Oblicz wartosc przyspieszenia ukladu klockow ($m_1$ i $m_2$ na stole polaczone nicia, $m_2$ polaczone przez bloczek z wiszacym klockiem $M$) oraz naprezenia nici. Wspolczynnik tarcia miedzy klockami a stolem wynosi $f = 0{,}2$. Masy klockow wynosza: $m_1 = \SI{200}{g}$, $m_2 = \SI{100}{g}$, $M = \SI{0,5}{kg}$. \textit{(Odp. $\SI{5,4}{m/s^2}$, $\SI{1,48}{N}$, $\SI{2,2}{N}$)}
+\end{tresc}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+    \draw[very thick] (0,0) -- (6.5,0) -- (6.5,-3.2);
+    \draw[fill=blue!25] (0.8,0) rectangle (1.9,0.8) node[midway] {$m_1$};
+    \draw[fill=blue!25] (3.2,0) rectangle (4.3,0.8) node[midway] {$m_2$};
+    \draw[thick] (1.9,0.4) -- (3.2,0.4) node[midway, above] {$N_1$};
+    \draw[thick] (4.3,0.4) -- (6.7,0.4) -- (6.7,-1.3);
+    \node[above] at (5.4,0.4) {$N_2$};
+    \draw[fill=red!25] (6.25,-1.3) rectangle (7.15,-2.2) node[midway] {$M$};
+    \draw[-{Latex}, thick, orange!80!black] (1.35,0.15) -- (0.5,0.15) node[above] {$\vec{T}_1$};
+    \draw[-{Latex}, thick, orange!80!black] (3.75,0.15) -- (2.9,0.15) node[above] {$\vec{T}_2$};
+\end{tikzpicture}
+\end{center}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad bierze sie wzor:} Tarcie kinetyczne na poziomym stole wynosi $T_i = f m_i g$. Suma sil zewnetrznych wzdloz kierunku ruchu to ciezaru masy $M$ pomniejszony o sily tarcia obu klockow na stole: $F_{\text{wyp}} = Mg - f(m_1 + m_2)g$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item Masy w SI: $m_1 = \SI{0,2}{kg}$, $m_2 = \SI{0,1}{kg}$, $M = \SI{0,5}{kg}$, $g = \SI{9,81}{m/s^2}$.
+    \item Przyspieszenie calego ukladu:
+    $$a = \frac{M - f(m_1 + m_2)}{m_1 + m_2 + M}g = \frac{0{,}5 - 0{,}2\cdot(0{,}2 + 0{,}1)}{0{,}2 + 0{,}1 + 0{,}5}\cdot 9{,}81 \approx \SI{5,40}{m/s^2}$$
+    \item Naprezenie $N_1$ (z rownania $m_1 a = N_1 - fm_1 g$):
+    $$N_1 = m_1(a + fg) = 0{,}2 \cdot (5{,}396 + 0{,}2 \cdot 9{,}81) \approx \SI{1,47}{N} \approx \SI{1,48}{N}$$
+    \item Naprezenie $N_2$ (z rownania $Ma = Mg - N_2$):
+    $$N_2 = M(g - a) = 0{,}5 \cdot (9{,}81 - 5{,}396) \approx \SI{2,21}{N} \approx \SI{2,2}{N}$$
+\end{enumerate}
+\textbf{Odpowiedz:} Przyspieszenie wynosi ok. $\SI{5,4}{m/s^2}$, a naprezenia wynosza ok. $\SI{1,48}{N}$ oraz $\SI{2,2}{N}$.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 7 ---
+\begin{tresc}{Zadanie 7}
+Czastka o masie $m = \SI{4}{kg}$ poddana jest dzialaniu czterech sil o wartosciach bezwzglednych odpowiednio $F_1 = \SI{10}{N}$, $F_2 = \SI{40}{N}$, $F_3 = \SI{5}{N}$, $F_4 = \SI{2}{N}$. Sily te dzialaja w kierunkach przedstawionych na diagramie ($F_1$ pod katem $30^\circ$ w I cwiartce, $F_2$ w dol wzdloz $y$, $F_3$ w lewo wzdloz $x$, $F_4$ w gore wzdloz $y$). Jakie przyspieszenie ma analizowana czastka? \textit{(Odp. $\SI{8,3}{m/s^2}$)}
+\end{tresc}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+    \draw[-{Latex}, thick] (-3,0) -- (3.5,0) node[right] {$x$};
+    \draw[-{Latex}, thick] (0,-3.5) -- (0,2.2) node[above] {$y$};
+    \fill[blue!70!black] (0,0) circle (3.5pt);
+    \draw[-{Latex}, very thick, red!80!black] (0,0) -- ({2.2*cos(30)}, {2.2*sin(30)}) node[above right] {$\vec{F}_1\ (30^\circ)$};
+    \draw[-{Latex}, very thick, red!80!black] (0,0) -- (0,-3.0) node[right] {$\vec{F}_2$};
+    \draw[-{Latex}, very thick, red!80!black] (0,0) -- (-1.6,0) node[above] {$\vec{F}_3$};
+    \draw[-{Latex}, very thick, red!80!black] (0,0) -- (0,0.9) node[right] {$\vec{F}_4$};
+    \draw[dashed] (0,0) -- (2.2,0);
+    \draw (0.9,0) arc (0:30:0.9) node[right, pos=0.6] {\small $30^\circ$};
+\end{tikzpicture}
+\end{center}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad bierze sie rozklad na skladowe:} Wektor sily w ukladzie kartezjanskim rzutujemy na osie $x$ i $y$ (z funkcji trygonometrycznych w trojkacie prostokatnym), a nastepnie korzystamy z twierdzenia Pitagorasa dla wektora wypadkowego:
+    $$F_{\text{wyp}} = \sqrt{F_{\text{wyp},x}^2 + F_{\text{wyp},y}^2}, \qquad a = \frac{F_{\text{wyp}}}{m}$$
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item Skladowa wzdloz osi $x$:
+    $$F_{\text{wyp},x} = F_1\cos 30^\circ - F_3 = 10 \cdot \frac{\sqrt{3}}{2} - 5 \approx \SI{3,66}{N}$$
+    \item Skladowa wzdloz osi $y$:
+    $$F_{\text{wyp},y} = F_1\sin 30^\circ + F_4 - F_2 = 10 \cdot 0{,}5 + 2 - 40 = \SI{-33}{N}$$
+    \item Wartosc sily wypadkowej i przyspieszenia:
+    $$F_{\text{wyp}} = \sqrt{(3{,}66)^2 + (-33)^2} \approx \SI{33,20}{N}, \qquad a = \frac{33{,}20}{4} \approx \SI{8,30}{m/s^2}$$
+\end{enumerate}
+\textbf{Odpowiedz:} Wartosc przyspieszenia czastki wynosi ok. $\SI{8,3}{m/s^2}$.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 8 ---
+\begin{tresc}{Zadanie 8}
+Z jakim przyspieszeniem bedzie sie zsuwac z rowni pochylej cialo, jezeli kat nachylenia rowni wynosi $30^\circ$, a tarcie pomijamy? Jaka predkosc koncowa osiagnie cialo zsuwajace sie z wysokosci $\SI{2}{m}$? Jakie bedzie przyspieszenie, jezeli wspolczynnik tarcia wynosi $f = 0{,}2$? \textit{(Odp. $\SI{4,9}{m/s^2}$, $\SI{6,27}{m/s}$, $\SI{3,2}{m/s^2}$)}
+\end{tresc}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (5.2,0);
+    \coordinate (C) at (5.2,3.0);
+    \draw[very thick] (A) -- (B) -- (C) -- cycle;
+    \draw (0.8,0) arc (0:30:0.8) node[right, pos=0.5] {\small $30^\circ$};
+    \draw[{Latex}-{Latex}, thick] (5.5,0) -- (5.5,3.0) node[midway, right] {$h=\SI{2}{m}$};
+    \begin{scope}[shift={(3.2,1.85)}, rotate=-30]
+        \draw[fill=blue!30] (-0.35,0) rectangle (0.35,0.5);
+        \draw[-{Latex}, thick, red!80!black] (0,0) -- (0,-1.1) node[below] {$m\vec{g}$};
+        \draw[-{Latex}, thick, green!50!black] (0,0) -- (0,0.8) node[left] {$\vec{N}$};
+        \draw[-{Latex}, thick, orange!80!black] (0,0) -- (-0.9,0) node[above] {$\vec{T}$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad biora sie skladowe $mg\sin\alpha$ i $mg\cos\alpha$:} Pionowy wektor ciezaru $m\vec{g}$ tworzy kat $\alpha$ z prostopadla do rowni. Z geometrii trojkata prostokatnego przyprostokątna rownolegla do rowni to $mg\sin\alpha$, a prostopadla to $mg\cos\alpha$. Poniewaz ruch prostopadly do rowni nie zachodzi, $N = mg\cos\alpha$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item Przyspieszenie bez tarcia ($g = \SI{9,81}{m/s^2}$):
+    $$a_0 = g\sin 30^\circ = 9{,}81 \cdot 0{,}5 \approx \SI{4,91}{m/s^2} \approx \SI{4,9}{m/s^2}$$
+    \item Predkosc koncowa z wysokosci $h = \SI{2}{m}$ (bez tarcia, $mgh = \frac{1}{2}mv_k^2$):
+    $$v_k = \sqrt{2gh} = \sqrt{2 \cdot 9{,}81 \cdot 2} \approx \SI{6,26}{m/s} \approx \SI{6,27}{m/s}$$
+    \item Przyspieszenie z tarciem ($f = 0{,}2$, $T = fmg\cos 30^\circ$):
+    $$a_t = g(\sin 30^\circ - f\cos 30^\circ) = 9{,}81\left(0{,}5 - 0{,}2\cdot\frac{\sqrt{3}}{2}\right) \approx \SI{3,21}{m/s^2} \approx \SI{3,2}{m/s^2}$$
+\end{enumerate}
+\textbf{Odpowiedz:} Przyspieszenie bez tarcia wynosi ok. $\SI{4,9}{m/s^2}$, predkosc koncowa ok. $\SI{6,27}{m/s}$, a przyspieszenie z tarciem ok. $\SI{3,2}{m/s^2}$.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 9 ---
+\begin{tresc}{Zadanie 9}
+Samochod jechal z szybkoscia $v_0 = \SI{72}{km/h}$. Gdy zaczal wjezdzac pod gore na tor nachylony pod katem $30^\circ$, kierowca wylaczyl silnik. Wiedzac, ze sila tarcia stanowi $0{,}2$ ciezaru samochodu, oblicz, jak daleko od momentu zatrzymania sie wjedzie samochod. Ile czasu bedzie jechal? \textit{(Odp. $\SI{29,2}{m}$, $\SI{2,9}{s}$)}
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad bierze sie opoznienie przy wjezdzie pod gore:} Oba wyrazy — skladowa ciezaru $mg\sin\alpha$ oraz tarcie $T = 0{,}2mg$ — hamuja ruch w gore rowni, wiec ich wartosci dodaja sie w sile hamujacej.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item Predkosc poczatkowa: $v_0 = \SI{72}{km/h} = \SI{20}{m/s}$, $g = \SI{9,81}{m/s^2}$.
+    \item Opoznienie samochodu:
+    $$a = g(\sin 30^\circ + 0{,}2) = 9{,}81 \cdot (0{,}5 + 0{,}2) = \SI{6,867}{m/s^2}$$
+    \item Droga do zatrzymania i czas jazdy:
+    $$s = \frac{v_0^2}{2a} = \frac{400}{2 \cdot 6{,}867} \approx \SI{29,12}{m} \approx \SI{29,2}{m}, \qquad t = \frac{v_0}{a} = \frac{20}{6{,}867} \approx \SI{2,91}{s} \approx \SI{2,9}{s}$$
+\end{enumerate}
+\textbf{Odpowiedz:} Samochod wjedzie na ok. $\SI{29,2}{m}$ i bedzie jechal przez ok. $\SI{2,9}{s}$.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 10 ---
+\begin{tresc}{Zadanie 10}
+Z jakim przyspieszeniem $a$ powinna poruszac sie rownia pochyla o kacie nachylenia $30^\circ$, aby obciaznik umieszczony na rowni przebyl w czasie $t = \SI{5}{s}$ droge $l = \SI{20}{cm}$ pod gore rowni? Zaniedbac opory ruchu. \textit{(Odp. $\SI{5,68}{m/s^2}$)}
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad bierze sie sila bezwladnosci w ukladzie rowni:} W nieinercjalnym ukladzie odniesienia zwiazanym z przyspieszajaca rownia (z przyspieszeniem $\vec{a}$ w strone wyzszego konca rowni) pojawia sie pozorna sila bezwladnosci $\vec{F}_b = -m\vec{a}$. Jej rzut rownolegly w gore rowni wynosi $ma\cos\alpha$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item Przyspieszenie wzgledne obciaznika ($l = \SI{0,2}{m}$, $t = \SI{5}{s}$):
+    $$a_w = \frac{2l}{t^2} = \frac{2 \cdot 0{,}2}{25} = \SI{0,016}{m/s^2}$$
+    \item Z II zasady dynamiki wzdluz rowni: $ma_w = ma\cos 30^\circ - mg\sin 30^\circ$:
+    $$a = \frac{a_w + g\sin 30^\circ}{\cos 30^\circ} = \frac{0{,}016 + 9{,}81 \cdot 0{,}5}{\frac{\sqrt{3}}{2}} \approx \SI{5,68}{m/s^2}$$
+\end{enumerate}
+\textbf{Odpowiedz:} Rownia powinna poruszac sie z przyspieszeniem ok. $\SI{5,68}{m/s^2}$.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 11 ---
+\begin{tresc}{Zadanie 11}
+Pasazer o masie $m = \SI{72,2}{kg}$ stoi na wadze w kabinie windy. a) Znajdz ogolne wyrazenie na wskazanie wagi. b) Jakie jest wskazanie, gdy winda jest nieruchoma lub porusza sie w gore ze stala predkoscia $\SI{0,5}{m/s}$? c) Jakie jest wskazanie, gdy winda przyspiesza w gore z $a = \SI{3,2}{m/s^2}$ oraz w dol z takim samym przyspieszeniem?
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad bierze sie wzor $N = m(g + a_y)$:} Przyjmujac os $y$ skierowana w gore, na pasazera dzialaja sila reakcji wagi $\vec{R}$ (w gore) i ciezaru $m\vec{g}$ (w dol). Z II zasady dynamiki: $R - mg = ma_y \implies R = m(g + a_y)$. Wskazanie wagi (wartosc nacisku) rowne jest $N = R$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[label=\alph*), leftmargin=*]
+    \item Wzor ogolny: $N = m(g + a_y)$ (gdzie $a_y > 0$ w gore, $a_y < 0$ w dol).
+    \item Dla $a_y = 0$ ($g = \SI{9,81}{m/s^2}$): $N = 72{,}2 \cdot 9{,}81 \approx \SI{708,3}{N}$ ($\SI{72,2}{kg}$).
+    \item W gore ($a_y = +\SI{3,2}{m/s^2}$): $N = 72{,}2 \cdot (9{,}81 + 3{,}2) \approx \SI{939,3}{N}$ ($\approx \SI{95,8}{kg}$). W dol ($a_y = -\SI{3,2}{m/s^2}$): $N = 72{,}2 \cdot (9{,}81 - 3{,}2) \approx \SI{477,2}{N}$ ($\approx \SI{48,6}{kg}$).
+\end{enumerate}
+
+\vspace{0.4cm}
+
+% --- ZADANIE 12 ---
+\begin{tresc}{Zadanie 12}
+Cialo o masie $m = \SI{3}{kg}$ porusza sie po linii prostej z predkoscia $v(t) = \frac{At}{B+t^2}$, gdzie $A = 8$ i $B = 4$. a) Wyznacz ogolne wyrazenie na sile wypadkowa $F(t)$. b) Oblicz wartosc i zwrot sily w chwili $t_1 = \SI{1}{s}$. \textit{(Odp. $\SI{2,88}{N}$)} c) Znajdz chwile $t_2$, w ktorej sila maleje do zera.
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad bierze sie pochodna w sile chwilowej:} Przyspieszenie chwilowe to pochodna predkosci po czasie: $a(t) = \frac{dv(t)}{dt}$. Z II zasady dynamiki $F(t) = m\frac{dv(t)}{dt}$, przy czym uzywamy reguly rozniczkowania ilorazu: $\left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[label=\alph*), leftmargin=*]
+    \item Rozniczkujemy $v(t)$ po $t$:
+    $$a(t) = \frac{A(B+t^2) - At(2t)}{(B+t^2)^2} = \frac{A(B-t^2)}{(B+t^2)^2} \implies F(t) = \frac{mA(B-t^2)}{(B+t^2)^2}$$
+    \item Dla $t_1 = \SI{1}{s}$: $F(1) = \frac{3 \cdot 8 \cdot (4 - 1)}{(4 + 1)^2} = \frac{72}{25} = \SI{2,88}{N}$ (zwrot zgodny z dodatnim kierunkiem osi).
+    \item $F(t_2) = 0 \iff B - t_2^2 = 0 \implies t_2 = \sqrt{4} = \SI{2}{s}$.
+\end{enumerate}
+
+\vspace{0.4cm}
+
+% --- ZADANIE 13 ---
+\begin{tresc}{Zadanie 13}
+Na punkt materialny o masie $m$ dziala sila oporu $F = -bv$ ($b > 0$). W chwili $t = 0$ punkt byl w $x = 0$ i mial predkosc $v_0$. Znajdz $v(t)$ oraz $x(t)$.
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad biora sie funkcje wykladnicze:} Zapisujemy II zasade dynamiki jako rownanie rozniczkowe $m\frac{dv}{dt} = -bv$. Rozdzielamy zmienne i calkujemy, bo pochodna funkcji $\ln v$ to $\frac{1}{v}$, a odwrotnoscia logarytmu naturalnego jest funkcja wykładnicza $e^u$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item Calkujemy $\int_{v_0}^{v(t)} \frac{dv'}{v'} = -\frac{b}{m}\int_0^t dt'$:
+    $$\ln\left(\frac{v(t)}{v_0}\right) = -\frac{b}{m}t \implies v(t) = v_0 e^{-\frac{b}{m}t}$$
+    \item Calkujemy $v(t) = \frac{dx}{dt}$ od $0$ do $t$:
+    $$x(t) = \int_0^t v_0 e^{-\frac{b}{m}t'}\,dt' = \frac{mv_0}{b}\left(1 - e^{-\frac{b}{m}t}\right)$$
+\end{enumerate}
+\textbf{Odpowiedz:} $v(t) = v_0 e^{-\frac{b}{m}t}$ oraz $x(t) = \frac{mv_0}{b}\left(1 - e^{-\frac{b}{m}t}\right)$.
+
+\newpage
+
+% =========================================================================
+% DZIAL II: PRACA, MOC I ZASADA ZACHOWANIA ENERGII (ZADANIA 14-26)
+% =========================================================================
+\section{Praca, moc i zasada zachowania energii (Zadania 14--26)}
+
+% --- ZADANIE 14 ---
+\begin{tresc}{Zadanie 14}
+Klocek o masie $m = \SI{5}{kg}$ porusza sie bez tarcia po poziomej powierzchni pod wplywem sily $F(x)$ przedstawionej na wykresie. a) Jaka prace wykonuje ta sila na drodze od $x = \SI{0}{m}$ do $x = \SI{8}{m}$? \textit{(Odp. $\SI{25}{J}$)} b) Jezeli w $x = \SI{0}{m}$ predkosc wynosi $\SI{4}{m/s}$, to jaka predkosc ma w $x = \SI{8}{m}$? \textit{(Odp. $\SI{5,1}{m/s}$)}
+\end{tresc}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+    \draw[-{Latex}, thick] (-0.5,0) -- (9,0) node[right] {$x\ [\si{m}]$};
+    \draw[-{Latex}, thick] (0,-2.3) -- (0,3.8) node[above] {$F\ [\si{N}]$};
+    \foreach \x in {2,4,6,8} \draw (\x,0.1) -- (\x,-0.1) node[below] {\x};
+    \draw (0.1,3) -- (-0.1,3) node[left] {10};
+    \draw (0.1,1.5) -- (-0.1,1.5) node[left] {5};
+    \draw (0.1,-1.5) -- (-0.1,-1.5) node[left] {-5};
+    \fill[blue!15] (0,0) -- (0,3) -- (2,3) -- (4,0) -- cycle;
+    \fill[red!15] (6,0) -- (8,-1.5) -- (8,0) -- cycle;
+    \draw[very thick, blue!70!black] (0,3) -- (2,3) -- (4,0) -- (6,0) -- (8,-1.5);
+\end{tikzpicture}
+\end{center}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad bierze sie pole pod wykresem:} Praca elementarna na malym odcinku $dx$ to $dW = F(x)\,dx$. Sumujac po calej drodze dostajemy calke $W = \int_{x_1}^{x_2} F(x)\,dx$, ktora dla odcinkow prostych jest rowna polu figur geometrycznych (z ujemnym znakiem ponizej osi $x$).
+    \item \textbf{Skad bierze sie twierdzenie o pracy i energii kinetycznej:} Poniewaz $F = m\frac{dv}{dt}$ oraz $dx = v\,dt$, to $\int F\,dx = \int m v\,dv = \frac{1}{2}mv_k^2 - \frac{1}{2}mv_0^2$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[label=\alph*), leftmargin=*]
+    \item Trapez $[0,4]$: $W_1 = \frac{4+2}{2}\cdot 10 = \SI{30}{J}$; odcinek $[4,6]$: $W_2 = \SI{0}{J}$; trojkat $[6,8]$: $W_3 = \frac{1}{2}\cdot 2 \cdot (-5) = \SI{-5}{J}$. Razem: $W = 30 + 0 - 5 = \SI{25}{J}$.
+    \item $W = \frac{1}{2}mv_k^2 - \frac{1}{2}mv_0^2 \implies v_k = \sqrt{v_0^2 + \frac{2W}{m}} = \sqrt{4^2 + \frac{2\cdot 25}{5}} = \sqrt{26} \approx \SI{5,1}{m/s}$.
+\end{enumerate}
+
+\vspace{0.4cm}
+
+% --- ZADANIE 15 ---
+\begin{tresc}{Zadanie 15}
+Na powierzchni lodu uderzono krazek hokejowy, nadajac mu szybkosc $v_0 = \SI{6}{m/s}$. Do momentu zatrzymania przebyl droge $s = \SI{30}{m}$. Ile wynosil wspolczynnik tarcia? \textit{(Odp. $0{,}06$)}
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad bierze sie wzor:} Ujemna praca sily tarcia $W_T = -fmg s$ jest rowna zmianie energii kinetycznej: $-fmgs = 0 - \frac{1}{2}mv_0^2$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item $fmgs = \frac{1}{2}mv_0^2 \implies f = \frac{v_0^2}{2gs} = \frac{36}{2\cdot 10 \cdot 30} = 0{,}06$.
+\end{enumerate}
+\textbf{Odpowiedz:} Wspolczynnik tarcia wynosil $f = 0{,}06$.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 16 ---
+\begin{tresc}{Zadanie 16}
+W parku rozrywki wagonik startuje z wysokosci $h_0 = \SI{50}{m}$ z predkoscia $v_0 = 0$ po bezoporowym torze. Wyznacz predkosc w punktach $A$ ($h_A = \SI{20}{m}$), $B$ ($h_B = \SI{40}{m}$) oraz $C$ ($h_C = \SI{0}{m}$). \textit{(Odp. $\SI{24}{m/s}$, $\SI{14}{m/s}$, $\SI{31}{m/s}$)}
+\end{tresc}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+    \draw[very thick, blue!70!black] (0,5) .. controls (0.8,5) and (1.2,2.5) .. (2,2.5) .. controls (2.8,2.5) and (3,3.5) .. (3.8,3.5) .. controls (4.5,3.5) and (4.7,2) .. (5.5,2) .. controls (6.3,2) and (6.5,4) .. (7.2,4) .. controls (8,4) and (8.2,0.3) .. (10,0.2);
+    \draw[very thick] (-0.5,0) -- (10.5,0);
+    \fill[red!80!black] (0.2,4.95) rectangle (0.65,5.3) node[above] {\small $v=0$};
+    \node[above] at (5.5,2) {\small $A$ (20\,m)};
+    \node[above] at (7.2,4) {\small $B$ (40\,m)};
+    \node[below] at (9.5,0.2) {\small $C$ (0\,m)};
+    \draw[{Latex}-{Latex}, thin] (-0.3,0) -- (-0.3,5) node[midway, left] {\small 50\,m};
+\end{tikzpicture}
+\end{center}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad bierze sie zasada zachowania energii mechanicznej:} Gdy dziala tylko sily grawitacji i reakcji (bez tarcia), praca sily wypadkowej daje $mgh_0 + \frac{1}{2}mv_0^2 = mgh + \frac{1}{2}mv^2$. Dla $v_0 = 0$ otrzymujemy $v = \sqrt{2g(h_0 - h)}$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item Dla $g = \SI{9,81}{m/s^2}$: $v_A = \sqrt{2\cdot 9{,}81 \cdot 30} \approx \SI{24,26}{m/s}$ ($\approx \SI{24}{m/s}$); $v_B = \sqrt{2\cdot 9{,}81 \cdot 10} \approx \SI{14,01}{m/s}$ ($\approx \SI{14}{m/s}$); $v_C = \sqrt{2\cdot 9{,}81 \cdot 50} \approx \SI{31,32}{m/s}$ ($\approx \SI{31}{m/s}$).
+\end{enumerate}
+\textbf{Odpowiedz:} Predkosci wynosza ok. $\SI{24}{m/s}$, $\SI{14}{m/s}$ oraz $\SI{31}{m/s}$.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 17 ---
+\begin{tresc}{Zadanie 17}
+Oblicz srednia moc silnika samochodu o masie $m = \SI{1000}{kg}$, ktory uzyskal predkosc $v = \SI{72}{km/h}$ ruchem jednostajnie zmiennym w czasie $t = \SI{10}{s}$ od startu. Wspolczynnik tarcia $f = 0{,}01$. \textit{(Odp. $\SI{21}{kW}$)}
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad biora sie wzory:} Srednia moc to $P_{\text{sr}} = \frac{W_{\text{sil}}}{t}$. Praca silnika musi pokryc przyrost energii kinetycznej oraz prace przeciw tarciu: $W_{\text{sil}} = \frac{1}{2}mv^2 + fmgs$, gdzie droga w ruchu jednostajnie przyspieszonym od zera to $s = v_{\text{sr}}t = \frac{v}{2}t$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item $v = \SI{20}{m/s}$, $s = \frac{20}{2}\cdot 10 = \SI{100}{m}$.
+    \item $W_{\text{sil}} = \frac{1}{2}\cdot 1000 \cdot 20^2 + 0{,}01 \cdot 1000 \cdot 10 \cdot 100 = 200000 + 10000 = \SI{210000}{J}$.
+    \item $P_{\text{sr}} = \frac{210000}{10} = \SI{21000}{W} = \SI{21}{kW}$.
+\end{enumerate}
+\textbf{Odpowiedz:} Srednia moc silnika wynosi $\SI{21}{kW}$.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 18 ---
+\begin{tresc}{Zadanie 18}
+Pionowo w gore wyrzucono kamien o masie $m = \SI{1}{kg}$ z szybkoscia $v_0 = \SI{20}{m/s}$. Oblicz: a) wysokosc maksymalna, b) energie kinetyczna, potencjalna i calkowita w polowie najwyzszej wysokosci, c) predkosc powrotu do poziomu wyrzucenia, d) czas wznoszenia, e) czas spadania.
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad biora sie wzory:} Na szczycie $v = 0$, wiec cala energia poczatkowa $\frac{1}{2}mv_0^2$ staje sie energia potencjalna $mgh_{\max}$. W rzucie pionowym $v(t) = v_0 - gt$, wiec do zatrzymania mija czas $t_w = \frac{v_0}{g}$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:} (dla $g = \SI{10}{m/s^2}$)
+\begin{enumerate}[label=\alph*), leftmargin=*]
+    \item $h_{\max} = \frac{v_0^2}{2g} = \frac{400}{20} = \SI{20}{m}$.
+    \item $E_{\text{calk}} = \frac{1}{2}\cdot 1 \cdot 20^2 = \SI{200}{J}$; na $h = \SI{10}{m}$: $E_p = \SI{100}{J}$ oraz $E_k = \SI{100}{J}$.
+    \item Szybkosc powrotu wynosi $v_k = \SI{20}{m/s}$ (w dol).
+    \item $t_w = \frac{20}{10} = \SI{2}{s}$.
+    \item Czas spadania (bez oporow powietrza): $t_s = t_w = \SI{2}{s}$.
+\end{enumerate}
+
+\vspace{0.4cm}
+
+% --- ZADANIE 19 ---
+\begin{tresc}{Zadanie 19}
+Samolot o masie $m = \SI{5}{t}$ leci poziomo ze stala szybkoscia $v_1 = \SI{540}{km/h}$, a potem wznosi sie o $\Delta h = \SI{2}{km}$ i leci tam ze stala szybkoscia $v_2 = \SI{360}{km/h}$. Jaka prace wykonal silnik? \textit{(Odp. $\SI{68,75}{MJ}$)}
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad bierze sie wzor:} Praca sil zewnetrznych (silnika) zmienia calkowita energie mechaniczna ukladu: $W_{\text{sil}} = \Delta E_k + \Delta E_p = \frac{1}{2}m(v_2^2 - v_1^2) + mg\Delta h$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item $m = \SI{5000}{kg}$, $v_1 = \SI{150}{m/s}$, $v_2 = \SI{100}{m/s}$, $\Delta h = \SI{2000}{m}$, $g = \SI{10}{m/s^2}$.
+    \item $\Delta E_k = \frac{1}{2}\cdot 5000 \cdot (100^2 - 150^2) = \SI{-31,25}{MJ}$, $\Delta E_p = 5000 \cdot 10 \cdot 2000 = \SI{100}{MJ}$.
+    \item $W_{\text{sil}} = -31{,}25 + 100 = \SI{68,75}{MJ}$.
+\end{enumerate}
+\textbf{Odpowiedz:} Silnik wykonal prace rowna $\SI{68,75}{MJ}$.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 20 ---
+\begin{tresc}{Zadanie 20}
+Jaka predkosc poczatkowa nalezy nadac cialu rzuconemu pionowo w dol z wysokosci $h = \SI{10}{m}$, aby spadlo w czasie dwa razy krotszym niz cialo spadajace swobodnie z tej samej wysokosci? \textit{(Odp. $\SI{10,6}{m/s}$)}
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad biora sie wzory:} Swobodny spadek: $h = \frac{1}{2}gt_1^2 \implies t_1 = \sqrt{\frac{2h}{g}}$. Rzut w dol: $h = v_0 t_2 + \frac{1}{2}gt_2^2$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item Dla $g = \SI{10}{m/s^2}$: $t_1 = \sqrt{\frac{2\cdot 10}{10}} = \sqrt{2}\,\text{s}$, zatem $t_2 = \frac{\sqrt{2}}{2}\,\text{s}$.
+    \item Podstawiamy do rownania rzutu: $10 = v_0\frac{\sqrt{2}}{2} + \frac{1}{2}\cdot 10 \cdot \frac{1}{2} \implies v_0\frac{\sqrt{2}}{2} = 7{,}5 \implies v_0 = \frac{15}{\sqrt{2}} \approx \SI{10,61}{m/s} \approx \SI{10,6}{m/s}$.
+\end{enumerate}
+\textbf{Odpowiedz:} Predkosc poczatkowa powinna wynosic ok. $\SI{10,6}{m/s}$.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 21 ---
+\begin{tresc}{Zadanie 21}
+Wagon rozpędzono u podnoza gory do szybkosci $v_1 = \SI{30}{m/s}$. Wyznacz szybkosc $v_2$ po swobodnym podjechaniu na wysokosc $h = \SI{25}{m}$ (opory pomin). \textit{(Odp. $\SI{20}{m/s}$)}
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad bierze sie wzor:} Z zasady zachowania energii mechanicznej: $\frac{1}{2}mv_1^2 = \frac{1}{2}mv_2^2 + mgh$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item Dla $g = \SI{10}{m/s^2}$: $v_2 = \sqrt{v_1^2 - 2gh} = \sqrt{900 - 2\cdot 10 \cdot 25} = \sqrt{400} = \SI{20}{m/s}$.
+\end{enumerate}
+\textbf{Odpowiedz:} Szybkosc wagonu na tej wysokosci wynosi $\SI{20}{m/s}$.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 22 ---
+\begin{tresc}{Zadanie 22}
+Skoczek opuscil wiszacy helikopter i spada swobodnie. Po $t = \SI{2}{s}$ uzyskal energie kinetyczna $E_k = \SI{24}{kJ}$. Oblicz mase skoczka z ekwipunkiem. \textit{(Odp. $\SI{120}{kg}$)}
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad bierze sie wzor:} W spadku swobodnym $v = gt$, wiec $E_k = \frac{1}{2}mv^2 = \frac{1}{2}mg^2t^2$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item Dla $E_k = \SI{24000}{J}$, $t = \SI{2}{s}$, $g = \SI{10}{m/s^2}$: $m = \frac{2E_k}{g^2t^2} = \frac{48000}{100 \cdot 4} = \SI{120}{kg}$.
+\end{enumerate}
+\textbf{Odpowiedz:} Masa wynosi $\SI{120}{kg}$.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 23 ---
+\begin{tresc}{Zadanie 23}
+Kulka o masie $m = \SI{20}{g}$ jest docisnieta do sprezynki o stalym wspolczynniku $k = \SI{100}{N/m}$ scisnietej o $x = \SI{4}{cm}$. Pistolet skierowano pionowo w gore i zwolniono sprezyne. Na jaka wysokosc wzniesie sie kulka? \textit{(Odp. $\SI{0,4}{m}$)}
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad bierze sie wzor $\frac{1}{2}kx^2$:} Sila sprezystosci rosnie liniowo: $F = kx$. Praca przy scisnieciu o $x$ to pole trojkata pod wykresem $F(x)$: $\frac{1}{2}\cdot x \cdot (kx) = \frac{1}{2}kx^2$. Ta energia zamienia sie w $mgh$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item $m = \SI{0,02}{kg}$, $x = \SI{0,04}{m}$, $g = \SI{10}{m/s^2}$: $h = \frac{kx^2}{2mg} = \frac{100 \cdot (0{,}04)^2}{2 \cdot 0{,}02 \cdot 10} = \frac{0{,}16}{0{,}4} = \SI{0,4}{m}$.
+\end{enumerate}
+\textbf{Odpowiedz:} Kulka wzniesie sie na wysokosc $\SI{0,4}{m}$.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 24 ---
+\begin{tresc}{Zadanie 24}
+Dziewczyna o masie $m = \SI{50}{kg}$ skacze na bungee z wiezy o wysokosci $h_1 = \SI{90}{m}$ na linie o dlugosci spoczynkowej $l = \SI{50}{m}$. W polozeniu rownowagi koniec liny zawisl na wysokosci $h_2 = \SI{35}{m}$ nad ziemia. Oblicz minimalna wysokosc nad ziemia, na jakiej znalazl sie koniec liny w czasie skoku. \textit{(Odp. $\SI{12,1}{m}$)}
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad biora sie rownania:} W rownowadze $mg = k\Delta x_{\text{row}}$ (rownowaga sil: grawitacji i prawa Hooke'a). W najnizszym punkcie ($v=0$) cala utrata energii potencjalnej ciezaru $mg(l + \Delta x_{\max})$ przechodzi w energie sprezystosci $\frac{1}{2}k(\Delta x_{\max})^2$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item Dlugosc w rownowadze: $l_{\text{row}} = 90 - 35 = \SI{55}{m}$, wiec $\Delta x_{\text{row}} = 55 - 50 = \SI{5}{m}$, skad $\frac{k}{mg} = \frac{1}{5}\,\text{m}^{-1}$.
+    \item Z bilansu energii: $50 + \Delta x_{\max} = \frac{1}{10}(\Delta x_{\max})^2 \implies (\Delta x_{\max})^2 - 10\Delta x_{\max} - 500 = 0$.
+    \item Dodatni pierwiastek: $\Delta x_{\max} = \frac{10 + \sqrt{2100}}{2} \approx \SI{27,91}{m}$.
+    \item Minimalna wysokosc nad ziemia: $h_{\min} = 90 - (50 + 27{,}91) \approx \SI{12,09}{m} \approx \SI{12,1}{m}$.
+\end{enumerate}
+\textbf{Odpowiedz:} Minimalna wysokosc nad ziemia wynosi ok. $\SI{12,1}{m}$.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 25 ---
+\begin{tresc}{Zadanie 25}
+Oblicz minimalna wysokosc $H$, z jakiej powinien zjechac motocyklista, by pokonac ,,petle smierci'' o promieniu $R$ bez oporow ruchu.
+\end{tresc}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+    \draw[very thick] (-3.5,2.2) -- (-1.5,0) -- (2.5,0);
+    \draw[very thick, blue!70!black] (1.2,0) arc (-90:270:1.4);
+    \draw[dashed] (1.2,1.4) -- (2.6,1.4) node[midway, above] {\small $R$};
+    \draw[{Latex}-{Latex}, thin] (-3.7,0) -- (-3.7,2.2) node[midway, left] {\small $H$};
+    \fill[red!80!black] (1.2,2.8) circle (3pt);
+    \draw[-{Latex}, thick, red!80!black] (1.2,2.8) -- (1.2,2.0) node[right] {\small $m\vec{g}$};
+\end{tikzpicture}
+\end{center}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad bierze sie warunek $v_{\min}^2 = gR$:} Na szczycie petli (wysokosc $2R$) sile dosrodkowa daje $mg + N = \frac{mv^2}{R}$. Granica bez oderwania od toru to $N = 0$, wiec $mg = \frac{mv_{\min}^2}{R}$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item Zasada zachowania energii miedzy startem a szczytem petli: $mgH = mg(2R) + \frac{1}{2}mv_{\min}^2$.
+    \item Podstawiamy $v_{\min}^2 = gR$: $mgH = 2mgR + \frac{1}{2}mgR \implies H = \frac{5}{2}R$.
+\end{enumerate}
+\textbf{Odpowiedz:} Minimalna wysokosc wynosi $H = \frac{5}{2}R$.
+
+\vspace{0.4cm}
+
+% --- ZADANIE 26 ---
+\begin{tresc}{Zadanie 26}
+Nieduze cialo zeslizguje sie bez tarcia po powierzchni polkuli o promieniu $R$ (startujac z wierzcholka z predkoscia bliską zeru). Na jakiej wysokosci $h$ nad podstawa cialo oderwie sie od polkuli? \textit{(Odp. $\frac{2}{3}R$)}
+\end{tresc}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[thick] (-2.2,0) -- (2.2,0);
+    \draw[very thick, blue!70!black] (1.8,0) arc (0:180:1.8);
+    \coordinate (O) at (0,0);
+    \coordinate (Top) at (0,1.8);
+    \coordinate (P) at ({1.8*sin(48.19)}, {1.8*cos(48.19)});
+    \draw[dashed] (O) -- (Top) node[midway, left] {$R$};
+    \draw[thick] (O) -- (P) node[midway, below right] {$R$};
+    \draw[dashed] (P) -- ({1.8*sin(48.19)}, 0) node[midway, right] {$h$};
+    \pic [draw, ->, angle radius=0.55cm, "$\theta$"] {angle = P--O--Top};
+    \fill[red!80!black] (P) circle (3pt);
+\end{tikzpicture}
+\end{center}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Skad biora sie dwa rownania na $v^2$:} W kierunku promieniowym składowa ciezaru skierowana do srodka okregu wynosi $mg\cos\theta$, wiec $mg\cos\theta - N = \frac{mv^2}{R}$. Przy oderwaniu $N = 0$ oraz $\cos\theta = \frac{h}{R}$, co daje $v^2 = gh$. Z kolei ze spadku wysokosci o $R - h$ zachowanie energii daje $\frac{1}{2}mv^2 = mg(R - h) \implies v^2 = 2g(R - h)$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiazanie krok po kroku:}
+\begin{enumerate}[leftmargin=*]
+    \item Przyrownujemy oba wyrazenia na $v^2$:
+    $$gh = 2g(R - h)$$
+    \item Dzielimy przez $g$ i rozwiazujemy wzgledem $h$:
+    $$h = 2R - 2h \implies 3h = 2R \implies h = \frac{2}{3}R$$
+\end{enumerate}
+\textbf{Odpowiedz:} Cialo oderwie sie na wysokosci $h = \frac{2}{3}R$.
+
+\end{document}
