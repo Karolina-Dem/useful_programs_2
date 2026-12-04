@@ -1,13 +1,13 @@
-
 \documentclass[a4paper,12pt]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[polish]{babel}
 \usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{enumitem}
 \usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage[normalem]{ulem}
-
 
 \begin{document}
 
@@ -59,9 +59,11 @@ A=\pi r^2
 
 \bigskip
 
-Wykres zależności y od x
+Potencjał grawitacyjny wyraża się wzorem $V(r) = -\frac{GMm}{r}$, natomiast energia fotonu to \(E = h\nu = \frac{hc}{\lambda}\). W elektrostatyce prawo Gaussa zapisujemy jako $\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}$.
 
+W algebrze i analizie spotykamy dwumian Newtona $\textstyle (a+b)^n = \sum_{k=0}^{n}\binom{n}{k}a^{\,n-k}b^{\,k}$, sumę ciągu geometrycznego $\textstyle S_n = a\frac{1-r^n}{1-r}$ dla $r \neq 1$ oraz szereg eksponencjalny $\textstyle e^x = \sum_{m=0}^{\infty}\frac{x^m}{m!}$.
 
+Podstawowe zależności geometryczne i algebraiczne to twierdzenie Pitagorasa $a^2 + b^2 = c^2$, wzór na pierwiastki równania kwadratowego $\textstyle x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$ oraz pole koła $A = \pi r^2$.
 
 \begin{figure}
     \centering
@@ -84,6 +86,23 @@ a^2+b^2=c^2
 
 \end{itemize}
 
+\subsection*{Trzy wzory w wierszach z opisami}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|>{\centering\arraybackslash}m{4.8cm}|p{8.5cm}|}
+\hline
+\textbf{Wzór} & \textbf{Opis} \\
+\hline
+$\displaystyle F = G\frac{m_1 m_2}{r^2}$ & Prawo powszechnego ciążenia -- siła przyciągania grawitacyjnego między dwiema masami w odległości $r$. \\
+\hline
+$\displaystyle \Delta x = v_0 t + \frac{1}{2}at^2$ & Droga przebyta w ruchu jednostajnie przyspieszonym z prędkością początkową $v_0$ i przyspieszeniem $a$. \\
+\hline
+$\displaystyle \int_a^b f(x)\,dx = F(b) - F(a)$ & Twierdzenie Newtona-Leibniza wiążące całkę oznaczoną z funkcją pierwotną $F$. \\
+\hline
+\end{tabular}
+\end{center}
+
 \section*{Przykładowy --- Markdown}
 
 \subsection*{Krótka sekcja}
@@ -103,16 +122,21 @@ Można też pokazać \sout{przekreślony} fragment tekstu.
 \item Punkt listy 3
 \end{itemize}
 
-\begin{itemize}
+\subsection*{Lista numerowana}
+
+\begin{enumerate}
 \item Krok pierwszy: przygotuj dane
 \item Krok drugi: wykonaj obliczenia
 \item Krok trzeci: zapisz wynik
-\end{itemize}
+\end{enumerate}
 
-\begin{itemize}
-\item utworzono notebook
-\item wykonano obliczenia
-\item sprawdzono wynik
+\subsection*{Checklista (stany zadań)}
+
+\begin{itemize}[label={}]
+\item $\boxtimes$ \sout{Utworzono notatnik roboczy} -- \textbf{ukończone}
+\item $\boxtimes$ \sout{Wczytano i oczyszczono dane} -- \textbf{ukończone}
+\item $\square$ Przeprowadzono analizę statystyczną -- \textit{w toku}
+\item $\square$ Wygenerowano wykresy końcowe -- \textit{do wykonania}
 \end{itemize}
 
 Tabela przykładowa:
