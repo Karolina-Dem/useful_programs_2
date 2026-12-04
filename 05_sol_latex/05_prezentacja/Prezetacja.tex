@@ -1,0 +1,269 @@
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+% Kodowanie i język polski
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+
+% Pakiety matematyczne i graficzne
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, decorations.pathreplacing}
+
+% Jasny wygląd i kolorystyka prezentacji (bordowo-szara na jasnym tle)
+\usetheme{CambridgeUS}
+\usecolortheme{beaver}
+\setbeamercolor{background canvas}{bg=black!2}
+\setbeamercolor{frametitle}{bg=white, fg=darkred}
+\setbeamercolor{title}{fg=darkred}
+\setbeamercolor{block title}{bg=darkred!85!black, fg=white}
+\setbeamercolor{block body}{bg=white, fg=black}
+\setbeamercolor{example title}{bg=teal!75!black, fg=white}
+\setbeamercolor{example body}{bg=white, fg=black}
+\setbeamercolor{alerted text}{fg=red!75!black}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+% Metadane prezentacji (bez autora, instytutu i daty)
+\title[Definicja Cauchy'ego]{Definicja Cauchy'ego w analizie matematycznej}
+\subtitle{Granica funkcji ($\varepsilon\text{--}\delta$) oraz ciągi Cauchy'ego}
+\author{}
+\institute{}
+\date{}
+
+\begin{document}
+
+% ===================================================================
+% SLAJD 1: Slajd tytułowy
+% ===================================================================
+\begin{frame}[plain]
+    \titlepage
+\end{frame}
+
+% ===================================================================
+% SLAJD 2: Spis treści
+% ===================================================================
+\begin{frame}
+    \frametitle{Plan prezentacji}
+    \tableofcontents
+\end{frame}
+
+% ===================================================================
+% SLAJD 3: Wprowadzenie historyczne i intuicja
+% ===================================================================
+\section{Wprowadzenie i intuicja}
+\begin{frame}
+    \frametitle{Augustin-Louis Cauchy}
+    \begin{itemize}
+        \item \textbf{Augustin-Louis Cauchy} (1789--1857) sformalizował pojęcia granicy, ciągłości i zbieżności, uwalniając analizę od nieścisłych „wielkości nieskończenie małych”.
+        \item Zamiast dynamicznego opisu („$x$ dąży do $x_0$”), wprowadził statyczny opis oparty na \textbf{nierównościach i kwantyfikatorach}.
+    \end{itemize}
+
+    \vspace{0.3cm}
+
+    \begin{block}{Główna idea}
+        Bliskość elementów opisujemy za pomocą dowolnie małych dodatnich tolerancji błędu ($\varepsilon$ oraz $\delta$), zamieniając intuicję geometryczną na precyzyjny język logiki.
+
+        
+    \end{block}
+
+
+\centering
+    \includegraphics[width=0.55\textwidth]{wykres2.jpg}\\
+    {\footnotesize Przykład sąsiedztwa punktu $-3$ o promieniu $\varepsilon$ (z wyłączeniem samego punktu $-3$)}
+
+
+
+    
+\end{frame}
+
+
+
+
+
+
+% ===================================================================
+% SLAJD 4: Definicja Cauchy'ego granicy funkcji
+% ===================================================================
+\section{Granica funkcji w sensie Cauchy'ego}
+\begin{frame}
+    \frametitle{Definicja granicy funkcji ($\varepsilon\text{--}\delta$)}
+    \begin{block}{Definicja formalna}
+        Liczba $g \in \mathbb{R}$ jest granicą funkcji $f$ w punkcie skupienia $x_0$ jej dziedziny $D_f$, gdy:
+        \[
+            \forall \varepsilon > 0 \;\; \exists \delta > 0 \;\; \forall x \in D_f : \quad 0 < |x - x_0| < \delta \implies |f(x) - g| < \varepsilon
+        \]
+    \end{block}
+
+    \vspace{0.2cm}
+
+    \begin{itemize}
+        \item $\varepsilon > 0$ — narzucona maksymalna odchyłka wartości funkcji od granicy $g$.
+        \item $\delta > 0$ — dobrany promień sąsiedztwa punktu $x_0$ na osi argumentów.
+        \item Warunek $0 < |x - x_0|$ wyklucza sam punkt $x_0$ z rozważań.
+    \end{itemize}
+\end{frame}
+
+% ===================================================================
+% SLAJD 5: Interpretacja geometryczna (dwie kolumny + grafika)
+% ===================================================================
+\begin{frame}
+    \frametitle{Interpretacja geometryczna warunku $\varepsilon\text{--}\delta$}
+    \begin{columns}[c]
+        \begin{column}{0.46\textwidth}
+            \begin{enumerate}
+                \item Najpierw wybieramy dowolny poziomy pas $(g - \varepsilon, g + \varepsilon)$ wokół granicy $g$.
+                \item Następnie dobieramy pionowy pas $(x_0 - \delta, x_0 + \delta)$ wokół $x_0$.
+                \item Wykres funkcji dla $x \neq x_0$ z tego przedziału musi w całości mieścić się wewnątrz prostokąta o wymiarach $2\delta \times 2\varepsilon$.
+            \end{enumerate}
+        \end{column}
+
+        \begin{column}{0.54\textwidth}
+            \centering
+            \begin{tikzpicture}[scale=0.85]
+                % Pas epsilon (poziomy)
+                \fill[teal!12] (0.5, 1.6) rectangle (5.2, 3.0);
+                % Pas delta (pionowy)
+                \fill[red!10] (2.1, 0.3) rectangle (3.5, 3.8);
+                % Prostokąt przecięcia
+                \fill[orange!20] (2.1, 1.6) rectangle (3.5, 3.0);
+
+                % Osie układu współrzędnych
+                \draw[->, thick] (0.3, 0.3) -- (5.5, 0.3) node[right] {$x$};
+                \draw[->, thick] (0.5, 0.1) -- (0.5, 4.0) node[above] {$y$};
+
+                % Linie pomocnicze epsilon i delta
+                \draw[dashed, teal!80!black] (0.5, 3.0) node[left, black] {$g+\varepsilon$} -- (5.2, 3.0);
+                \draw[dashed, teal!80!black] (0.5, 1.6) node[left, black] {$g-\varepsilon$} -- (5.2, 1.6);
+                \draw[dotted, thick] (0.5, 2.3) node[left] {$g$} -- (2.8, 2.3);
+
+                \draw[dashed, red!80!black] (2.1, 0.3) node[below, black] {$x_0-\delta$} -- (2.1, 3.8);
+                \draw[dashed, red!80!black] (3.5, 0.3) node[below, black] {$x_0+\delta$} -- (3.5, 3.8);
+                \draw[dotted, thick] (2.8, 0.3) node[below] {$x_0$} -- (2.8, 2.3);
+
+                % Krzywa funkcji f(x)
+                \draw[very thick, darkred, domain=0.9:4.8, smooth] plot (\x, {0.22*(\x-1.2)^2 + 1.74});
+
+                % Dziura w punkcie (x_0, g)
+                \fill[white] (2.8, 2.3) circle (2.5pt);
+                \draw[very thick, darkred] (2.8, 2.3) circle (2.5pt);
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ===================================================================
+% SLAJD 6: Przykład dowodu dla funkcji liniowej
+% ===================================================================
+\begin{frame}
+    \frametitle{Przykład: dowód granicy funkcji liniowej}
+    \begin{exampleblock}{Zadanie}
+        Udowodnić z definicji Cauchy'ego, że $\lim_{x \to 3} (2x + 1) = 7$.
+    \end{exampleblock}
+
+    \vspace{0.2cm}
+
+    \begin{enumerate}
+        \item Ustalamy dowolne $\varepsilon > 0$. Szukamy $\delta > 0$ spełniającego warunek:
+              \[
+                  0 < |x - 3| < \delta \implies |(2x + 1) - 7| < \varepsilon
+              \]
+        \item Przekształcamy moduł różnicy wartości funkcji:
+              \[
+                  |(2x + 1) - 7| = |2x - 6| = 2|x - 3|
+              \]
+        \item Dobieramy $\delta = \frac{\varepsilon}{2}$. Wówczas dla $0 < |x - 3| < \delta$ zachodzi:
+              \[
+                  |(2x + 1) - 7| = 2|x - 3| < 2 \cdot \frac{\varepsilon}{2} = \varepsilon
+              \]
+    \end{enumerate}
+\end{frame}
+
+% ===================================================================
+% SLAJD 7: Ciąg Cauchy'ego
+% ===================================================================
+\section{Ciąg Cauchy'ego}
+\begin{frame}
+    \frametitle{Warunek Cauchy'ego dla ciągów liczbowych}
+    \begin{block}{Definicja ciągu Cauchy'ego}
+        Ciąg $(a_n)$ w przestrzeni metrycznej $(X, d)$ nazywamy \textbf{ciągiem Cauchy'ego}, jeżeli:
+        \[
+            \forall \varepsilon > 0 \;\; \exists N \in \mathbb{N} \;\; \forall n, m > N : \quad d(a_n, a_m) < \varepsilon
+        \]
+        W zbiorze liczb rzeczywistych $\mathbb{R}$ warunek ten ma postać $|a_n - a_m| < \varepsilon$.
+    \end{block}
+
+    \vspace{0.2cm}
+
+    \begin{itemize}
+        \item \textbf{Kluczowa zaleta:} pozwala badać zbieżność ciągu \emph{bez znajomości jego granicy}.
+        \item Od pewnego indeksu $N$ wszystkie wyrazy ciągu skupiają się dowolnie blisko siebie.
+    \end{itemize}
+\end{frame}
+
+% ===================================================================
+% SLAJD 8: Przykład ciągu Cauchy'ego
+% ===================================================================
+\begin{frame}
+    \frametitle{Zastosowanie warunku Cauchy'ego dla ciągu}
+    \begin{exampleblock}{Przykład: ciąg $a_n = \frac{1}{n}$}
+        Pokażemy, że ciąg $a_n = \frac{1}{n}$ spełnia warunek Cauchy'ego.
+    \end{exampleblock}
+
+    \begin{itemize}
+        \item Ustalamy dowolne $\varepsilon > 0$ i przyjmujemy bez straty ogólności $m > n > N$.
+        \item Szacujemy odległość między wyrazami $a_n$ oraz $a_m$:
+              \[
+                  |a_n - a_m| = \left|\frac{1}{n} - \frac{1}{m}\right| = \frac{1}{n} - \frac{1}{m} < \frac{1}{n}
+              \]
+        \item Dobieramy $N = \left\lfloor \frac{1}{\varepsilon} \right\rfloor$. Wtedy dla każdego $n > N$ mamy $n > \frac{1}{\varepsilon}$, czyli:
+              \[
+                  |a_n - a_m| < \frac{1}{n} < \varepsilon
+              \]
+    \end{itemize}
+\end{frame}
+
+% ===================================================================
+% SLAJD 9: Zupełność przestrzeni i pułapki logiczne
+% ===================================================================
+\section{Zupełność i najczęstsze błędy}
+\begin{frame}
+    \frametitle{Zupełność przestrzeni oraz pułapki w dowodach}
+    \begin{block}{Związek ze zbieżnością}
+        Każdy ciąg zbieżny jest ciągiem Cauchy'ego. Odwrotność zachodzi w \textbf{przestrzeniach zupełnych} (np. $\mathbb{R}$, $\mathbb{R}^k$). W przestrzeni $\mathbb{Q}$ ciąg przybliżeń $\sqrt{2}$ jest ciągiem Cauchy'ego, lecz nie ma granicy wymiernej.
+    \end{block}
+
+    \vspace{0.2cm}
+
+    \begin{alertblock}{Uwaga na najczęstsze błędy!}
+        \begin{itemize}
+            \item \textbf{Zależność $\delta$ od $x$:} parametr $\delta$ może zależeć wyłącznie od $\varepsilon$ (oraz $x_0$), nigdy od zmiennej $x$.
+            \item \textbf{Odwrócenie kwantyfikatorów:} zapis $\exists \delta \;\forall \varepsilon$ zmienia sens definicji na fałszywy.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+% ===================================================================
+% SLAJD 10: Najważniejsze informacje o definicji Cauchy'ego
+% ===================================================================
+\section{Najważniejsze informacje}
+\begin{frame}
+    \frametitle{Najważniejsze informacje o definicji Cauchy'ego}
+    \begin{block}{Kluczowe własności i wnioski}
+        \begin{itemize}
+            \item \textbf{Jednoznaczność granicy:} jeśli funkcja posiada granicę w sensie Cauchy'ego w punkcie $x_0$, to jest ona dokładnie jedna.
+            \item \textbf{Własność lokalna:} istnienie oraz wartość granicy zależą wyłącznie od zachowania funkcji w dowolnie małym sąsiedztwie punktu $x_0$, a nie od wartości $f(x_0)$.
+            \item \textbf{Równoważność z definicją Heinego:} w przestrzeniach metrycznych definicja $\varepsilon\text{--}\delta$ jest w pełni równoważna definicji ciągowej (Heinego).
+        \end{itemize}
+    \end{block}
+
+    \vspace{0.15cm}
+
+    \begin{enumerate}
+        \item \textbf{Uniwersalność:} pojęcie przenosi się bezpośrednio na dowolne przestrzenie metryczne $(X, d)$ oraz topologiczne.
+        \item \textbf{Kryterium wewnętrzne:} warunek Cauchy'ego pozwala rozstrzygać zbieżność szeregów i ciągów funkcyjnych bez wyznaczania ich sumy czy granicy.
+    \end{enumerate}
+\end{frame}
+
+\end{document}
