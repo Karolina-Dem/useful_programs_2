@@ -2,8 +2,7 @@
 
 ## Strona
 
-https://NAZWA-UZYTKOWNIKA.github.io/api
-
+https://karolina-dem.github.io/Strona/
 ## Repozytorium
 
-https://github.com/NAZWA-UZYTKOWNIKA/api
+https://github.com/Karolina-Dem/Strona
