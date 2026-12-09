@@ -2,8 +2,8 @@
 
 ## Strona
 
-https://NAZWA-UZYTKOWNIKA.github.io/edukacja/
+https://karolina-dem.github.io/Edukacja/
     
 ## Repozytorium
 
-https://github.com/NAZWA-UZYTKOWNIKA/edukacja
+https://github.com/Karolina-Dem/Edukacja
